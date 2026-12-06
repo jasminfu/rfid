@@ -24,14 +24,14 @@ HardwareSerial ssrfid(1);
 RTC_DS3231 rtc;
 OneWire oneWire(TEMP_PIN);
 DallasTemperature sensors(&oneWire);
+DeviceAddress tempAddr;  // DS18B20 address found at boot: read it directly instead of searching the bus each time
 
 // Server
 WebServer server(80);
 Preferences preferences;
-// Wi-Fi name/password: set on the config page, saved in Preferences, loaded in setup()
 const char* DEFAULT_SSID = "nestbox";
-const char* DEFAULT_PASS = "sialis26";  // WPA2 needs 8-63 characters
-const size_t SSID_MAX = 32;             // Wi-Fi SSID limit; "/<ssid>_temphum.csv" (45 chars max) fits the path buffers below
+const char* DEFAULT_PASS = "sialis26";
+const size_t SSID_MAX = 32; 
 char apssid[SSID_MAX + 1];
 char appassword[64];
 
@@ -164,16 +164,25 @@ void housekeepingWrite(String data) {
   }
 }
 
-String readTemp() {
-  String reading = ",NA";
-  if (tempInit) {
-    sensors.requestTemperatures();
-    float temperature = sensors.getTempCByIndex(0);
-    if (temperature != DEVICE_DISCONNECTED_C) {
-      reading = "," + String(temperature, 2);
+// Returns degrees C, or NAN if the sensor did not answer. Retries because a
+// single 1-Wire read can fail a CRC check (e.g. while Wi-Fi is transmitting).
+// Core 1 only (loop/web handlers): the 1-Wire bus is not shared with the RFID task.
+float readTempC() {
+  if (!tempInit) return NAN;
+  for (int attempt = 0; attempt < 3; attempt++) {
+    if (sensors.requestTemperaturesByAddress(tempAddr)) {
+      float c = sensors.getTempC(tempAddr);
+      // -127 = no answer / bad CRC; 85.0 = power-on value, conversion did not run
+      if (c != DEVICE_DISCONNECTED_C && c != 85.0f) return c;
     }
+    delay(50);
   }
-  return reading;
+  return NAN;
+}
+
+String readTemp() {  // ",23.45" or ",NA" for appending to a CSV line
+  float c = readTempC();
+  return isnan(c) ? String(",NA") : "," + String(c, 2);
 }
 
 void IRAM_ATTR handleButtonPress() {
@@ -208,14 +217,19 @@ void drainTagQueue() {
 
   if (uxQueueMessagesWaiting(tagQueue) == 0) return;
 
+  // Temperature at tag exit. Read here on core 1 (normally a few ms after the
+  // exit) rather than in the RFID task, so the ~750 ms conversion never stalls
+  // tag reading and the 1-Wire bus is only ever used from one core.
+  String exitTemp = readTemp();
+
   bool isNew = !LittleFS.exists(rfidlog);
   File f = LittleFS.open(rfidlog, FILE_APPEND);
   if (!f) return;  // events stay queued; retry next pass
-  if (isNew) f.println("box,tag,enter_time,exit_time,duration_ms");
+  if (isNew) f.println("box,tag,enter_time,exit_time,duration_ms,exit_temp_c");
 
   TagEvent ev;
   while (xQueueReceive(tagQueue, &ev, 0) == pdTRUE) {
-    f.printf("%s,%s,%s,%s,%lu\n", apssid, ev.tag, ev.enter, ev.exit, (unsigned long)ev.durationMs);
+    f.printf("%s,%s,%s,%s,%lu%s\n", apssid, ev.tag, ev.enter, ev.exit, (unsigned long)ev.durationMs, exitTemp.c_str());
   }
   f.close();
 }
@@ -542,7 +556,7 @@ void handleRoot() {
     out(b);
   }
 
-  out("<b>Box ID:</b> ");
+  out("<h2>RFID Nest Box</h2><b>Box ID:</b> ");
   out(apssid);
   timeStr(t, sizeof t);
   snprintf(b, sizeof b, "<p>Clock: <b id=clk>%s</b><br>Wi-Fi closes in: <b id=left>%lds</b></p>", t, secsLeft());
@@ -550,12 +564,15 @@ void handleRoot() {
   out("<form method=POST action=/extend><button>Keep Wi-Fi on (+90 s)</button></form>");
 
   if (tempInit) {
-    String r = readTemp();
-    out("<p>Temperature: (");
-    out(r.c_str() + 1);
-    out(")</p>");
+    float c = readTempC();
+    if (isnan(c)) {
+      out("<p>Temperature: read failed (sensor found at boot, no answer now)</p>");
+    } else {
+      snprintf(b, sizeof b, "<p>Temperature: %.2f &deg;C</p>", c);
+      out(b);
+    }
   } else {
-    out("<p>Temperature: FAIL</p>");
+    out("<p>Temperature: sensor not found at boot</p>");
   }
   char modeBuf[512];
   snprintf_P(modeBuf, sizeof(modeBuf), PAGE_MODE, nestlMode);
@@ -837,13 +854,13 @@ void setup() {
   }
 
 
-  uint8_t address[8];
-  if (sensors.getAddress(address, 0)) {
-    if (!sensors.isConnected(address)) {
+  if (sensors.getAddress(tempAddr, 0)) {
+    if (!sensors.isConnected(tempAddr)) {
       housekeepingWrite("Temperature NOT connected");
     } else {
       tempInit = true;
-      housekeepingWrite("Temperature initialized");
+      housekeepingWrite(sensors.isParasitePowerMode() ? "Temperature initialized (PARASITE power: VDD pin not powered)"
+                                                      : "Temperature initialized");
     }
   } else {
     housekeepingWrite("Error fetching temperature sensor address");

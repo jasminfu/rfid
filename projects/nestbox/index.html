@@ -1,8 +1,31 @@
-<h1>Introduction</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Passive Nest Box Monitoring with 125kHz RFID Logger | RFID Bird Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A nest box that reads 125kHz PIT tags at the entrance and logs temperature inside the box.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="project-header">
+      <a href="../../">&larr; All projects</a>
+      <p class="project-title">Passive Nest Box Monitoring with 125kHz RFID Logger</p>
+      <div class="tags"><a class="tag" href="../../?tag=enclosures">enclosures</a><a class="tag" href="../../?tag=electronics">electronics</a><a class="tag" href="../../?tag=nestbox">nestbox</a><a class="tag tag-archived" href="../../?tag=archived">archived</a></div>
+      <p class="archived-note"><b>Archived.</b> This project is no longer being developed. It is kept here for reference.</p>
+      <p class="downloads"><b>Downloads</b></p>
+      <ul>
+        <li><a href="firmware/nestbox/nestbox.ino" download>Arduino code for the XIAO ESP32-S3</a></li>
+        <li><a href="hardware/wl125_carrier_gerber.zip" download>WL-125 carrier board (Gerber files)</a></li>
+      </ul>
+    </header>
+
+<h1 id="introduction">Introduction</h1>
       <p>This page showcases our RFID nest box, which reads 125kHz PIT tags, monitors motion occurring inside the nest box, logs temperature data every 20 minutes, and takes a picture of the nest box contents when motion is detected.</p>
       <p>These nest boxes are designed to monitor nests and study parental provisioning of Eastern Bluebirds, but the size can easily be adapted to study other species.</p>
       <p>Power can be adapted to the study area and needs, as the nest box can function with a solar panel or a 12V battery with corresponding wiring adjustments</p>
-      <h2>Preview</h2>
+      <h2 id="preview">Preview</h2>
       <p><img src="images/nestbox.jpeg" style="width:560px; height: auto;">
       <br>An image of our nest box deployed at Panola Mountain State Park. An RFID antenna is embedded at the entrance of the box. A PIT tagged bird will be detected every time it perches or moves through the nest box.</p>
       <p><img src="images/battery.jpeg" style="width:560px; height: auto;"> <img src="images/solar.jpeg" style="width:560px; height: auto;">
@@ -13,3 +36,8 @@
       <p><img src="images/int.jpeg"><br>A closer look at the electronics of the system. The nest box relies on a Seeed Studio XIAO ESP32 S3 Sense, which comes with a camera, SD card module and WiFi functions. The green circuit board on the lower right is a WL-125, which reads 125kHz PIT tags. A real-time-clock (square-like circuit board next to the WL-125) with its own external battery is incorporated to keep time when the device is sleeping or suddenly loses power.</p>
       <p><img src="images/summary.jpeg"><br>A bird's-eye view of all electronics. The Wagner Board is the solar charger.</p>
       
+  </main>
+  <nav id="sidebar" aria-label="On this page"></nav>
+  <script src="../../assets/script.js"></script>
+</body>
+</html>

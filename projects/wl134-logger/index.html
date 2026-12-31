@@ -1,24 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adafruit + WL134 RFID Logger | RFID Bird Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A data logger that reads 134.2kHz PIT tags and records each one with the time to an SD card.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="project-header">
+      <a href="../../">&larr; All projects</a>
+      <p class="project-title">Adafruit + WL134 RFID Logger</p>
+      <div class="tags"><a class="tag" href="../../?tag=electronics">electronics</a><a class="tag" href="../../?tag=feeder">feeder</a><a class="tag tag-archived" href="../../?tag=archived">archived</a></div>
+      <p class="archived-note"><b>Archived.</b> This project is no longer being developed. These instructions still work with the <a href="../pvc-feeder/">PVC Tube Feeder</a>.</p>
+      <p class="downloads"><b>Downloads</b></p>
+      <ul>
+        <li><a href="firmware/rp2040_wl134/rp2040_wl134.ino" download>Arduino code for the RP2040 Adalogger</a></li>
+      </ul>
+    </header>
 
-      <h1>Introduction</h1>
+      <h1 id="introduction">Introduction</h1>
       <p>This page describes how to make a device that reads 134.2khZ PIT tags and records them into a csv file with the corresponding time it was recorded. It can be used for animal tracking and research.</p>
-      <h2>Preview</h2>
+      <h2 id="preview">Preview</h2>
       <p>The video shows the device functioning and maintenance instructions.</p>
       <iframe width="560" height="315" src="https://www.youtube.com/embed/TNmMfv1k4fQ?si=ifrrnD6N8ncZmkCU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       <p><b><u>Notes</u></b><br>Instead of a cable gland, we changed the design to use aviation connectors.</p>
-      <h2>Is this project for me?</h2>
-      <h3>I don't have electronics experience. Is that okay?</h3>
+      <h2 id="is-this-project-for-me">Is this project for me?</h2>
+      <h3 id="i-dont-have-electronics-experience-is-that-okay">I don't have electronics experience. Is that okay?</h3>
       <p>This project is recommended for non-electrical/technical people with a strong DIY spirit to develop their electrical engineering knowledge. We use a lot of Adafruit products, which are beginner-friendly but still require some technical knowledge (which we will explain below). You may need to invest in some materials and equipment to successfully complete this project (outlined in 'Tools Required' section).</p>
-      <h3>I don't have time to learn all of this.</h3>
+      <h3 id="i-dont-have-time-to-learn-all-of-this">I don't have time to learn all of this.</h3>
       <p>We recommend exploring ready-to-use market options, such as the <a href="https://www.labmaker.org/products/etag">ETAG</a>, <a href="https://www.priority1design.com.au/animal_tag_rfid_reader.html">Priority One Design</a> and <a href="https://www.biomark.com/rfid-pit-tag-readers/">Biomark</a>.</p>
-      <h3>Are there any alternative instructions?</h3>
+      <h3 id="are-there-any-alternative-instructions">Are there any alternative instructions?</h3>
       <p>Dr. Eli Bridge has <a href="http://www.animalmigration.org/RFID/RFIDbuild.htm">instructions for building the RFIDLog</a>, a device that logs 134.2khZ tags as well, and works in a much more energy efficient way. However, you will need to print your own customized PCB and make your own antenna (whereas our project works with products directly available on the market, and uses a factory antenna, so you do not need to make your own).</p>
-      <h3>Do I have the right PIT tags for this?</h3>
+      <h3 id="do-i-have-the-right-pit-tags-for-this">Do I have the right PIT tags for this?</h3>
       <p>This project is for reading ISO FDX-B 134.2khZ PIT tags, the same kind of tags found in your household pets.</p> <p>If you are studying wild animals, you need to acquire these tags, acquire the relevant permits, and find a reliable and safe way to attach these tags to the animals. For example, presently, no bird leg bands with 134.2kHz PIT tags are readily available on the market, so you need to <a href="http://www.animalmigration.org/RFID/RFIDBands.htm">make your own</a>.</p>
-      <h3>Is this the right frequency for me?</h3>
+      <h3 id="is-this-the-right-frequency-for-me">Is this the right frequency for me?</h3>
       <p>PIT tags also come in 125kHz, with electrical components that are cheaper and easier to source because they are widely used by hobbyists. Using 125kHz RFID readers that require 3.3V (instead of 5V) simplifies wiring for a DIY electronics project. 125kHz tags and readers also have similar performance to those of 134.2kHz. If studying birds, leg bands with 125kHz PIT tags <i>are</i> available for sale by <a href="https://eccel.co.uk/product-category/avian-products/bird-tags/">Eccel Technologies</a>.</p>
       
     
-    <h1>Electronic Parts List</h1>
+    <h1 id="electronic-parts-list">Electronic Parts List</h1>
     <p>Below outlines the list of parts for the electronics.</p><p>Some items come in packs, so purchase your parts according to how many you need.</p><p>Purchase links are not affiliate/sponsored links.</p>
 
     <table>
@@ -313,7 +334,7 @@
         </tr>
       </tbody>
     </table>
-    <h1>Tools Required</h1>
+    <h1 id="tools-required">Tools Required</h1>
     <p>We recommend the following for a successful build:</p>
     <ul>
   <li><b>Soldering Iron</b> with a bevel tip, at least 60W and adjustable temperature control</li>
@@ -328,15 +349,15 @@
   <li><b>Heat gun</b> to shrink cable sheath</li>
   <li><b>Tiny Phillips Screwdriver</b> to unscrew aviation connector</li>
 </ul>
-<h1>Code for RP2040 Data Logger</h1>
+<h1 id="code-for-rp2040-data-logger">Code for RP2040 Data Logger</h1>
 <p>We will upload a code to the RP2040 Adalogger to tell it to log RFID data.</p>
-<h2>Set up the Arduino IDE</h2>
+<h2 id="set-up-the-arduino-ide">Set up the Arduino IDE</h2>
 <p>Please follow <a href="https://learn.adafruit.com/adafruit-feather-rp2040-adalogger/arduino">these steps</a> to set up the Arduino IDE on your computer to work with the RP2040 Adalogger.</p>
-<h2>Install libraries</h2>
+<h2 id="install-libraries">Install libraries</h2>
     <p>Here are <a href="https://docs.arduino.cc/software/ide-v1/tutorials/installing-libraries/">instructions</a> on how to install libraries in the Arduino IDE. Please install the following libraries.</p><ul><li>SdFat (by Bill Greiman)</li><li>RTCLib (by Adafruit)</li><li>Adafruit_GFX (by Adafruit)</li><li>Adafruit_SH110X (by Adafruit)</li></ul>
-    <h2>Review code</h2>
-    <p>Please download <a href="https://github.com/jasminfu/rfid/blob/main/rp2040_wl134.ino">this code</a> on Github, and open it with the Arduino IDE. Make the following changes to your code depending on your needs. You may use Ctrl+F or Cmd+F on the Arduino IDE to find the exact lines of code mentioned below.</p>
-    <h3>Device ID</h3>
+    <h2 id="review-code">Review code</h2>
+    <p>Please download <a href="firmware/rp2040_wl134/rp2040_wl134.ino" download>this code</a>, and open it with the Arduino IDE. Make the following changes to your code depending on your needs. You may use Ctrl+F or Cmd+F on the Arduino IDE to find the exact lines of code mentioned below.</p>
+    <h3 id="device-id">Device ID</h3>
     <p>To keep track of which device logged what, you may (and should?) change your device ID with a unique number or name each time you flash a microcontroller. Edit the text in between the double parentheses.</p>
     <pre>
   <code>
@@ -345,7 +366,7 @@
 </pre>
 <p>We do not recommend excessively long device IDs (over 8 characters), because it may create issues with creating files on the SD card.</p>
 <p>We recommend labeling each RP2040 device with a sticker after code is uploaded to keep track of your device IDs.</p>
-<h3>List of Check Tags</h3>
+<h3 id="list-of-check-tags">List of Check Tags</h3>
 <p>We have programmed the OLED monitor to turn on when a scanned tag matches the ID in the list of check tags. We did not want all tags to turn on the OLED monitor to save battery power.</p>
 <p>This feature is nice to check device functionality, but you can omit this step if needed.</p><p>You can simply test whether the RFID module is working by looking out for a blue light flash when a tag is scanned, and you can turn on the OLED monitor by pressing button A.</p>
 <p>However, if you would like the 'Check Tag' functionality, please modify the tag IDs in the following lines of code. Ensure each tag ID is between double parentheses, and that there is a comma separating each ID.</p>
@@ -359,7 +380,7 @@ const char* checkTags[] = {
   </code>
 </pre>
 
-  <h3>Wake/Sleep Times</h3>
+  <h3 id="wake-sleep-times">Wake/Sleep Times</h3>
   <p>You may choose to have dynamic or static sleep times.</p>
   <p>If you choose to use dynamic sleep times, please change the time zone, latitude and longitude coordinates to fit your location. Remember that locations to the west of the Prime Meridian have negative longitude.</p>
   <pre>
@@ -375,10 +396,10 @@ float startSleepTime = 21.75;  // 9:45 PM, MODIFY TO CHANGE SLEEP TIME
 float endSleepTime = 5.5;      // 5:30 AM, MODIFY TO CHANGE WAKE TIME</code></pre>
 <p>Additionally, please replace <b>true</b> with <b>false</b> in this line.</p>
 <pre><code>const bool dynamicSleep = true;    // SET THIS TO false IF YOU WANT STATIC SLEEP AND WAKE TIMES</code></pre>
-<h2>Upload Code (sketch) onto the RP2040</h2>
-<p>Follow the <a href="https://learn.adafruit.com/ladyadas-learn-arduino-lesson-number-1/upload-your-first-sketch">instructions</a> on uploading code onto an RP2040 Adalogger. Instead of the 'Blink' sketch however, you will be uploading <a href="https://github.com/jasminfu/rfid/blob/main/rp2040_wl134.ino">this code</a> you downloaded in the previous step.</p>
+<h2 id="upload-code-sketch-onto-the-rp2040">Upload Code (sketch) onto the RP2040</h2>
+<p>Follow the <a href="https://learn.adafruit.com/ladyadas-learn-arduino-lesson-number-1/upload-your-first-sketch">instructions</a> on uploading code onto an RP2040 Adalogger. Instead of the 'Blink' sketch however, you will be uploading <a href="firmware/rp2040_wl134/rp2040_wl134.ino" download>this code</a> you downloaded in the previous step.</p>
 <p>If the code was successfully uploaded, you will see an output like <i>"Wrote ____ bytes in _____ seconds."</i></p>
-<h2>Troubleshooting Code</h2>
+<h2 id="troubleshooting-code">Troubleshooting Code</h2>
 <p>Here are the most common problems I encountered as a newbie while working with the RP2040 code.</p>
 <ul>
   <li><b>Can't see the board on my dropdown!</b>
@@ -414,31 +435,31 @@ void loop() {}</code></pre></li><li>Verify the light is off.</li><li>Re-upload t
 <p>If you are using the Arduino IDE for the first time and are having issues, the <a href="https://support.arduino.cc/hc/en-us">Arduino Support</a> page is a great resource for beginners that are troubleshooting their Arduino projects.</p>
 <p>AI platforms such as DeepSeek, Claude and Gemini are also fantastic tools for pinpointing and resolving software errors, and even wiring issues if you can provide exact descriptions, log outputs and outcomes.</p>
 <p>If you have any other issues that the Arduino Support page and AI is not able to resolve, internet resources such as the <a href="https://forums.adafruit.com/">Adafruit Forum</a> and <a href="https://forum.arduino.cc/">Arduino Forum</a> are great places to get answers.</p>
-<h1>Electronics Assembly</h1>
+<h1 id="electronics-assembly">Electronics Assembly</h1>
 <p>If you have never soldered before, we recommend watching some <a href="https://www.youtube.com/watch?v=DJH7VLGJ4fs">YouTube videos</a> to familiarize yourself with the process. The instructions for board assembly also progress from easy to moderately hard, and provide a great introduction to people who have never worked with electronic components before.</p>
 <p>Below details the steps to assemble the electronics. Though the videos below look the same, there are unique start and end time stamps for each player, so you can play the content for the corresponding section.</p>
-<h2>Assemble the boards</h2>
-<h3>Assemble the Featherwing Tripler Mini-kit</h3>
+<h2 id="assemble-the-boards">Assemble the boards</h2>
+<h3 id="assemble-the-featherwing-tripler-mini-kit">Assemble the Featherwing Tripler Mini-kit</h3>
 <ol>
   <li>Arrange 12 and 16 female header pins <a href="https://www.adafruit.com/product/3417">as pictured</a>.<ul>The 12 pin header will go on the side with the letters 'SDA' and 'SCL'.</ul>
   <ul>The 16 pin header will go on the other side.</ul></li>
   <li>Solder all header pins onto the Featherwing Tripler.</li></ol>
   <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=1&end=404" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h3>Solder male header pins onto the RP2040 Microcontroller</h3>
+<h3 id="solder-male-header-pins-onto-the-rp2040-microcontroller">Solder male header pins onto the RP2040 Microcontroller</h3>
 <ol>
   <li>Arrange the 12 pin and 16 male header pins on the RP2040 with the long side of the header pins on the side where there is no SD card slot.</li>
   <li>Solder all header pins onto the RP2040.</li>
   <li>Fit RP2040 onto the tripler board.</li></ol>
   <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=405&end=566" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h3>Solder male header pins onto the OLED</h3>
+<h3 id="solder-male-header-pins-onto-the-oled">Solder male header pins onto the OLED</h3>
 <p>This is the same process as soldering male header pins on the RP2040 microcontroller. Your component may come pre-soldered, so you may skip this step depending on your needs.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=567&end=615" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h3>Solder stacking header pins onto the RTC Featherwing</h3>
+<h3 id="solder-stacking-header-pins-onto-the-rtc-featherwing">Solder stacking header pins onto the RTC Featherwing</h3>
 <ol>
   <li>Arrange stacking header pins on the RTC Featherwing. The side with the plastic female headers should be on the same side as the battery slot.</li>
   <li>Solder all header pins onto the RTC.</li></ol>
   <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=615&end=791" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h3>Solder SQW pin to GPIO 25 of the RP2040</h3>
+<h3 id="solder-sqw-pin-to-gpio-25-of-the-rp2040">Solder SQW pin to GPIO 25 of the RP2040</h3>
 <ol>
   <li>Strip a small bit of insulation off of your solid core wire.</li>
   <li>Insert the end of that wire into the SQW hole of the RTC.</li>
@@ -448,35 +469,35 @@ void loop() {}</code></pre></li><li>Verify the light is off.</li><li>Re-upload t
   <li>Solder bridge between the wire at pin 25 and the header pin.</li>
   </ol>
   <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=792&end=1112" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h3>Stack Adafruit devices together</h3>
+<h3 id="stack-adafruit-devices-together">Stack Adafruit devices together</h3>
 <ol><li>Insert RTC male headers into a slot in the tripler.</li>
 <li>Stack OLED on top of the RTC by inserting the OLED's male headers into the female headers of the RTC.</li></ol>
   <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=1112&end=1171" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h3>Solder header and JST pins onto the RFID module (WL-134)</h3>
+<h3 id="solder-header-and-jst-pins-onto-the-rfid-module-wl-134">Solder header and JST pins onto the RFID module (WL-134)</h3>
 <ol><li>Insert male headers into the +, -, TX and RST holes of the WL-134 (total of 6 male headers).</li>
 <li>Solder male headers into the holes.</li>
 <li>Insert a 2 pin JST connector into the ANT1 and ANT2 holes.</li>
 <li>Solder the JST connector into the holes.</li></ol>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=1174&end=1339" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h3>Solder female header pins on the proto-board PCB (perf board)</h3>
+<h3 id="solder-female-header-pins-on-the-proto-board-pcb-perf-board">Solder female header pins on the proto-board PCB (perf board)</h3>
 <ol><li>Solder 12 male header pins on the right end of a 30mm x 70mm proto-board (Select the side with a shorter distance from the last row of holes to the edge of the board to be your right end).</li>
 <li>Align your 16 male header pins on the left end of a 30mm x 70mm proto-board, leaving a 7 hole gap between the left and right header pins. You can use the tripler or Adafruit RP2040 or OLED monitor to figure out the spacing of your header pins.</li>
 <li>Once you are confident of your 16 pin headers' placement, solder in the headers.</li></ol>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=1340&end=1605" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h3>Solder female headers for WL-134</h3>
+<h3 id="solder-female-headers-for-wl-134">Solder female headers for WL-134</h3>
 <p>If you are moving around your device a lot, we have noticed that the WL-134 gets loosened easily in movement. You may consider directly soldering the WL-134 onto the PCB proto-board for security.</p>
 <ol><li>Gather 2 sets of 3 pin female headers.</li>
 <li>Decide where to put your WL-134 on your proto-board PCB. Make sure there will be no obstacles impeding the WL-134 when you snap this component onto the board.</li>
 <li>Place female headers onto the holes of your proto-board where you want your WL-134 to live.</li>
 <li>Once you are confident with your placement, solder the female headers onto the board.</li></ol>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=1605&end=1775" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h3>Prepare male DC connectors</h3>
+<h3 id="prepare-male-dc-connectors">Prepare male DC connectors</h3>
 <ol><li>Twist the ends of the stranded wire on the male DC connector</li>
 </ol>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=1775&end=1810" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h3>Bridge the 5V pads on the back with solder if using 3A Mini Buck Converter</h3>
+<h3 id="bridge-the-5v-pads-on-the-back-with-solder-if-using-3a-mini-buck-converter">Bridge the 5V pads on the back with solder if using 3A Mini Buck Converter</h3>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=2152&end=2213" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h3>Make connections between the DC connector wires and your 5V bucks</h3>
+<h3 id="make-connections-between-the-dc-connector-wires-and-your-5v-bucks">Make connections between the DC connector wires and your 5V bucks</h3>
 <ol><li>Solder the DC connector wires onto the proto-board PCB.</li>
 <li>Solder the DC connector wires onto the proto-board PCB.</li>
 <li>Solder the red wire to the 'IN +' or 'Vin' of your bucks.</li>
@@ -486,7 +507,7 @@ void loop() {}</code></pre></li><li>Verify the light is off.</li><li>Re-upload t
 <p>Watch the following for an explanation on the 5V bucks (especially relevant if using 2 MPM3610 bucks):</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=1811&end=2151" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-<h3>Make wire connections between your bucks and RFID module to the RP2040</h3>
+<h3 id="make-wire-connections-between-your-bucks-and-rfid-module-to-the-rp2040">Make wire connections between your bucks and RFID module to the RP2040</h3>
 <ol>
 <li>Set up solid core wires to make connections. (similar to how you connected the SQW pin of the RTC to one of the male header pins). The Adafruit website provides the  <a href="https://learn.adafruit.com/adafruit-feather-rp2040-adalogger/pinouts">pin mapping</a> for the RP2040 Adalogger.
 <ul>If making connections to the RP2040 Adalogger, just wire the connections from your bucks and RFID modules to the corresponding pin position on your proto-board. No need to wire things all the way to the original board (this is the beauty of the tripler).</ul></li> 
@@ -507,13 +528,13 @@ void loop() {}</code></pre></li><li>Verify the light is off.</li><li>Re-upload t
 <p>If there is no 3v3Tx pin on your WL-134:</p>
 <center><img src="images/mapping_5v.png" style="width:560px; height: auto;"></center>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=2690&end=3447" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h3>Secure your PCB onto the tripler</h3>
+<h3 id="secure-your-pcb-onto-the-tripler">Secure your PCB onto the tripler</h3>
 <ol><li>Plug in WL-134 onto your proto-board/PCB.</li>
 <li>Plug in proto-board onto last slot of your tripler</li>
 </ol>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/4RbMXdVX1jI?si=PleWPnGbkQe8EiA4&amp;start=3448" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<h2>Antenna and attachment to project box</h2>
-<h3>Solder wires of male JST connector onto male end of aviation connector</h3>
+<h2 id="antenna-and-attachment-to-project-box">Antenna and attachment to project box</h2>
+<h3 id="solder-wires-of-male-jst-connector-onto-male-end-of-aviation-connector">Solder wires of male JST connector onto male end of aviation connector</h3>
 <p>The aviation connector provides a watertight connection from the inside to the outside of your electrical/project box.</p>
 <p>The pictured connector will be on the inside of your project box.</p>
 <img src="images/final_jst_aviation.jpg" width="200">
@@ -521,14 +542,14 @@ void loop() {}</code></pre></li><li>Verify the light is off.</li><li>Re-upload t
 <ol><li>If not tinned already, tin the ends of the stranded wires on the male end of the JST connector.</li>
 <li>Tin the connector cups on the aviation connector.</li>
 <li>With a soldering iron, poke the ends of the JST connector into the aviation connector cups.</li></ol>
-<h3>Solder factory antenna onto wires</h3>
+<h3 id="solder-factory-antenna-onto-wires">Solder factory antenna onto wires</h3>
 <img src="images/antenna_wire.jpg" width="200">
 <p>Parallel wires are recommended for neatness but here I am using 22AWG silicone stranded wire (Do not use solid core wire).</p>
 <ol><li>Strip a little bit of insulation from your 2 wires</li>
 <li>Stick one end of your antenna into a wire. Stick another end into the other wire.</li>
 <li>Solder to form a connection between your antenna wires and the stranded wire.</li>
 <li>Wrap the point of connection the antenna wires and stranded wires with electrical tape or shrink tubing to protect it.</li></ol>
-<h3>Solder ends of the antenna wires into cannon plug of the aviation connector</h3>
+<h3 id="solder-ends-of-the-antenna-wires-into-cannon-plug-of-the-aviation-connector">Solder ends of the antenna wires into cannon plug of the aviation connector</h3>
 <p>This cable will be on the outside of your project box.</p>
 <img src="images/antenna_cable.jpg" width="200">
 <ol><li>Insert the part of your antenna wires that will be exposed to the outside into the braided cable sheath (or heat shrink tubing). Use a heat gun to shrink the tubing.</li>
@@ -537,10 +558,10 @@ void loop() {}</code></pre></li><li>Verify the light is off.</li><li>Re-upload t
 <li>Solder the antenna wires onto the metal ends of the cannon plug.</li>
 <img src="images/cannon_solder.jpg" width="200">
 <li>Screw the cannon plug back together. Insert the male end of the aviation connector into the female end.</li></ol>
-<h3>Plug in male JST connector of the antenna to female JST connector on the WL-134</h3>
+<h3 id="plug-in-male-jst-connector-of-the-antenna-to-female-jst-connector-on-the-wl-134">Plug in male JST connector of the antenna to female JST connector on the WL-134</h3>
 <img src="images/antenna_jst.jpg" width="200">
-<h2>The battery</h2>
-<h3>Prepare the fuse</h3>
+<h2 id="the-battery">The battery</h2>
+<h3 id="prepare-the-fuse">Prepare the fuse</h3>
 <ol>
   <li>
     Position your wire cutters close to the fuse, leaving approximately 1 inch of space from the fuse.
@@ -552,7 +573,7 @@ void loop() {}</code></pre></li><li>Verify the light is off.</li><li>Re-upload t
   <img src="images/blade_fuse.jpg" width="200">
   <li>Recap the fuse.</li>
   </ol>
-<h3>Crimp the spade connectors</h3>
+<h3 id="crimp-the-spade-connectors">Crimp the spade connectors</h3>
 <ol>
   <li>Line up the female DC connector, cable with fuse and a spade connector to the positive end of the battery. Make the fuse lie flat on the battery when positioning your spade connector. The shorter end of your fuse cable should be closest to the battery.</li>
   <img src="images/batt_lineup.jpg" width="200">
@@ -562,13 +583,13 @@ void loop() {}</code></pre></li><li>Verify the light is off.</li><li>Re-upload t
   <li>Strip a bit of insulation from the ground wire of the female DC connector.</li>
   <li>Crimp a spade connector onto the ground wire of the female DC connector.</li>
   </ol>
-<h3>Connect fuse wire to + wire of DC connector</h3>
+<h3 id="connect-fuse-wire-to-wire-of-dc-connector">Connect fuse wire to + wire of DC connector</h3>
 <ol>
   <li>Trim the fuse wire and red (positive) wire of the female DC connector so that they are collectively the same length as the ground wire. Account for the length of your WAGO connector if using.</li>
   <img src="images/wago_line.jpg" width="200">
   <li>Connect the long end of the fuse cable to the positive wire of the female DC connector. You may use a <a href="https://www.acehardware.com/departments/lighting-and-electrical/boxes-fittings-and-conduit/cable-connectors/3022437">WAGO connector</a> (as pictured) or solder the wires together (<a href="https://www.youtube.com/watch?v=NSqPHQ1zQco">instructions here</a>). Use electrical tape or heat shrink tubing at the connection if soldering.</li>
 </ol>
-<h3>Connect the battery to the board</h3>
+<h3 id="connect-the-battery-to-the-board">Connect the battery to the board</h3>
 
 <ol>
   <li>Plug in the spade connector with the red wire to the positive end of the 12V battery.</li>
@@ -578,9 +599,9 @@ void loop() {}</code></pre></li><li>Verify the light is off.</li><li>Re-upload t
   
   <p>At this point, you are ready to test your all of your components. If you are uploading code onto your device, <b>	&#9888; please unplug the battery before you plug your device into the computer!</b></p>
 
-<h1>Testing your device</h1>
+<h1 id="testing-your-device">Testing your device</h1>
 <p>After you have done all of the steps above, you are ready to test the device.</p>
-<h2>Power the tripler</h2>
+<h2 id="power-the-tripler">Power the tripler</h2>
 <p>&#9888; <b>If you have just flashed code, unplug the Adalogger from your computer.</b> Plugging in your device to the 12V battery and your computer simultaneously could damage your computer.</p>
 <p>We recommend inserting a dust plug with a sign on your Adalogger for this reason.</p>
 <img src="images/dust_plug.jpg" width="200">
@@ -588,7 +609,7 @@ void loop() {}</code></pre></li><li>Verify the light is off.</li><li>Re-upload t
 <p>If the device starts smoking or smelling funny, unplug the battery immediately and re-examine the connections on the board, preferably with a continuity tester.</p>
 <ul><li>Wires may not be soldered to the appropriate pins</li>
 <li>Wires on the board may have broken (solid core wire will break after a few bends).</li></ul>
-<h2>Verify your components are functioning</h2>
+<h2 id="verify-your-components-are-functioning">Verify your components are functioning</h2>
 <ol><li>Insert an SD card into the SD card slot of the Adalogger.</li>
 <li>Insert a battery into your RTC. If using the DS3231 Featherwing RTC, the battery is CR1220.</li>
 <li><b>Test the OLED monitor. </b><ul><li>Press button A to turn on the monitor. Examine the text.</li><li>Press button B to switch screens on the OLED monitor. Examine the RTC time.</li>
@@ -596,26 +617,31 @@ void loop() {}</code></pre></li><li>Verify the light is off.</li><li>Re-upload t
 <li><b>Test the WL-134 RFID Module.</b> Touch a 134.2kHz FDX-B tag to the antenna. Look for a blue light flash on the WL-134 everytime you scan a tag.</li>
 <li><b>Test the power saving mechanism.</b> Attempt to scan a PIT tag during the sleep time. The OLED monitor buttons and the WL-134 should be unresponsive.</li>
 <li><b>Test the waking mechanism of the RTC.</b> Attempt to scan a PIT tag after the device has slept. The OLED monitor buttons and the WL-134 should be responsive.</li></ol>
-<h2>Troubleshoot any non-functional components</h2>
+<h2 id="troubleshoot-any-non-functional-components">Troubleshoot any non-functional components</h2>
 <p>Before reading the sections below, verify that all of your pins are inserted properly into the female headers (no extra prongs on the PCB boards are sticking out).</p>
-<h3>OLED is not turning on</h3>
+<h3 id="oled-is-not-turning-on">OLED is not turning on</h3>
 <ul><li>Check that your battery is charged.</li>
 <li>Check that the battery is connected well to Tripler board.</li>
 <li>Check the wired connections on 5V buck for the RP2040. Test continuity between the buck and the header pins on the RP2040. Solder and wire should have good contact with the buck's pads, otherwise the RP2040 may be undervolted. Reflow solder, reinforce connections or replace wires if needed.</li></ul>
-<h3>RFID module is not flashing blue when I read a tag</h3>
+<h3 id="rfid-module-is-not-flashing-blue-when-i-read-a-tag">RFID module is not flashing blue when I read a tag</h3>
 <ul><li>Check the wired connections on 5V buck for the WL-134. Test continuity between the buck and the header pins on the WL-134. Solder and wire should have good contact with the buck's pads, otherwise the RFID module may be undervolted. Reflow solder, reinforce connections or replace wires if needed.</li>
 <li>Check placement of wire and continuity between RP2040's RX and WL-134's 3v3TX pin.</li>
 <li>Check placement of wire and continuity between RP2040's pin 12 and WL-134's + pin.</li></ul>
-<h3>RTC time is wrong</h3>
+<h3 id="rtc-time-is-wrong">RTC time is wrong</h3>
 <ul>
   <li>Replace your RTC battery</li>
   <li>Re-upload the code to the device via the Arduino IDE.</li>
   <li>If still failing, replace your RTC.</li></ul>
-<h3>Device isn't waking up</h3>
+<h3 id="device-isnt-waking-up">Device isn't waking up</h3>
 <li>Reflow or reinforce the soldered bridge on pin 25 and the wire to the SQW pin</li></ul>
-<h3>Device can't detect the SD card</h3>
+<h3 id="device-cant-detect-the-sd-card">Device can't detect the SD card</h3>
 <ul><li>Ensure your SD card is fully plugged into the card slot and in the correct direction.</li>
 <li>Ensure your SD card is 32GB or below.</li>
 <li>Ensure your SD card is FAT-32 formatted.</li></ul>
-<h3>Device is detecting phantom tags with junk readings</h3>
+<h3 id="device-is-detecting-phantom-tags-with-junk-readings">Device is detecting phantom tags with junk readings</h3>
 <ul><li>This is a product of noise. Jumbled readings should be ignored in your data. Employ a filter when you clean your data. Tags ending in 'D300' are valid.</li></ul>
+  </main>
+  <nav id="sidebar" aria-label="On this page"></nav>
+  <script src="../../assets/script.js"></script>
+</body>
+</html>

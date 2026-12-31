@@ -1,11 +1,9 @@
 function generateSidebar() {
-  const activePage = document.querySelector('.page.active');
+  const activePage = document.querySelector('.page');
   const sidebar = document.getElementById('sidebar');
   
-  if (!activePage) {
-    sidebar.innerHTML = '<p>No page selected</p>';
-    return;
-  }
+  // The home page has no sidebar
+  if (!activePage || !sidebar) return;
   
   const headers = activePage.querySelectorAll('h1, h2, h3');
   
@@ -15,9 +13,7 @@ function generateSidebar() {
   }
   
   let sidebarHTML = `
-    <div onclick="location.reload()" style="cursor:pointer; padding:8px; background:#f0f0f0; border-radius:4px; margin-bottom:15px; text-align:center;">
-      Back
-    </div>
+    <a href="../../" class="sidebar-back">All projects</a>
     <ul class="sidebar-nav">
   `;
   
@@ -92,51 +88,37 @@ function generateSidebar() {
       }
     });
   });
-  
-  // Add click handlers for smooth scrolling
-  document.querySelectorAll('.sidebar-link').forEach(link => {
-    link.addEventListener('click', function(e) {
-      e.preventDefault();
-      const targetId = this.getAttribute('data-target');
-      const targetElement = document.getElementById(targetId);
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+}
+
+// Home page: show only the cards that have the chosen tag.
+// The tag is kept in the address (?tag=feeder) so a filtered list can be linked to.
+function setupFilters() {
+  const filters = document.getElementById('filters');
+  if (!filters) return;
+
+  const buttons = [...filters.querySelectorAll('button')];
+  const cards = document.querySelectorAll('.card');
+
+  function applyFilter() {
+    const wanted = new URLSearchParams(location.search).get('tag') || '';
+    const tag = buttons.some(b => b.dataset.filter === wanted) ? wanted : '';
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === tag)));
+    cards.forEach(card => {
+      card.hidden = tag !== '' && !card.dataset.tags.split(' ').includes(tag);
+    });
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const tag = button.dataset.filter;
+      history.replaceState(null, '', tag ? `?tag=${tag}` : location.pathname);
+      applyFilter();
     });
   });
+
+  filters.hidden = false;
+  applyFilter();
 }
 
-async function openPage(page) {
-  const container = document.getElementById('content-area');
-  
-  // Remove any existing pages
-  const existingPages = document.querySelectorAll('.page');
-  existingPages.forEach(p => p.remove());
-  
-  try {
-    // Load the page from external file
-    const response = await fetch(`pages/${page}.html`);
-    if (!response.ok) throw new Error('Page not found');
-    const html = await response.text();
-    
-    // Create new page div
-    const newPage = document.createElement('div');
-    newPage.id = page;
-    newPage.className = 'page active';  // Directly set as active
-    newPage.style.display = 'block';
-    newPage.innerHTML = html;
-    
-    // Add to container
-    container.appendChild(newPage);
-    
-    // Generate sidebar from loaded content
-    generateSidebar();
-    
-  } catch (error) {
-    container.innerHTML = `<div class="error">Error loading ${page}: ${error.message}</div>`;
-  }
-}
-
-window.onload = function() {
-  openPage('home'); // Load first page by default
-};
+generateSidebar();
+setupFilters();

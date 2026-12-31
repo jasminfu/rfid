@@ -4,15 +4,55 @@
   <meta charset="UTF-8">
   <title>RFID Bird Projects</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="styles.css">
-  <nav id="sidebar">
-  </nav>
+  <meta name="description" content="How to build RFID devices for ecological research.">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
-
 <body>
-  <main id="content-area">
-        </main>
-  
+  <main class="home">
+    <h1>RFID Bird Projects</h1>
+    <p>The purpose of this page is to detail the process for building RFID devices for ecological research.</p>
+    <p>Please click on a project below to view details and instructions.</p>
+
+    <div id="filters" class="tags" role="group" aria-label="Filter projects by tag" hidden>
+      <button type="button" class="tag" data-filter="" aria-pressed="true">All</button>
+      <button type="button" class="tag" data-filter="electronics" aria-pressed="false">electronics</button>
+      <button type="button" class="tag" data-filter="enclosures" aria-pressed="false">enclosures</button>
+      <button type="button" class="tag" data-filter="nestbox" aria-pressed="false">nestbox</button>
+      <button type="button" class="tag" data-filter="feeder" aria-pressed="false">feeder</button>
+      <button type="button" class="tag" data-filter="archived" aria-pressed="false">archived</button>
+    </div>
+
+    <!-- To add a project, copy an <article>. Its data-tags drive the filter buttons. Keep archived projects last. -->
+    <div class="cards">
+      <article class="card" data-tags="enclosures feeder">
+        <img src="projects/pvc-feeder/images/thumb.jpg" alt="">
+        <div class="card-body">
+          <h2><a href="projects/pvc-feeder/">PVC Tube Feeder</a></h2>
+          <p>A bird feeder made from square PVC fence post that holds a WL-134 or WL-125 RFID antenna.</p>
+          <div class="tags"><span class="tag">enclosures</span><span class="tag">feeder</span></div>
+        </div>
+      </article>
+      <article class="card card-archived" data-tags="electronics feeder archived">
+        <img src="projects/wl134-logger/images/thumb.jpg" alt="">
+        <div class="card-body">
+          <h2><a href="projects/wl134-logger/">Adafruit + WL134 RFID Logger</a></h2>
+          <p>A data logger that reads 134.2kHz PIT tags and records each one with the time to an SD card.</p>
+          <div class="tags"><span class="tag">electronics</span><span class="tag">feeder</span><span class="tag tag-archived">archived</span></div>
+        </div>
+      </article>
+      <article class="card card-archived" data-tags="enclosures electronics nestbox archived">
+        <img src="projects/nestbox/images/thumb.jpg" alt="">
+        <div class="card-body">
+          <h2><a href="projects/nestbox/">Passive Nest Box Monitoring with 125kHz RFID Logger</a></h2>
+          <p>A nest box that reads 125kHz PIT tags at the entrance and logs temperature inside the box.</p>
+          <div class="tags"><span class="tag">enclosures</span><span class="tag">electronics</span><span class="tag">nestbox</span><span class="tag tag-archived">archived</span></div>
+        </div>
+      </article>
+    </div>
+
+    <h1>Contact</h1>
+    <p>If you have any questions or comments, please message me on <a href="https://www.instagram.com/jasburd/">Instagram</a>.</p>
+  </main>
+  <script src="assets/script.js"></script>
 </body>
 </html>
-<script src="script.js"></script>

@@ -13,16 +13,12 @@ Instructions, code and design files for building RFID devices for ecological res
 
 Projects with the `archived` tag not longer being updated.
 
-## How this repository is organized
+## Description of Contents
 
 - `index.html`: home page with the project cards and tag filters
 - `assets/`: styles and script shared by every page
 - `projects/<name>/`: one folder per project
   - `index.html`: the project's page
-  - `images/`: its photos (`thumb.jpg` is the home page card photo)
-  - `firmware/<sketch>/<sketch>.ino`: Arduino code (the folder and sketch names must match)
+  - `images/`: its photos
+  - `firmware/<sketch>/<sketch>.ino`: Arduino code
   - `hardware/`: 3D print and circuit board files
-
-**To add a project:** make a folder in `projects/`, then copy a card in the home page's `index.html` and set its `data-tags` and visible tags. A new tag also needs a filter button.
-
-**To archive a project:** add the `archived` tag to its card (plus the `card-archived` class) and its page, copy the "Archived" note from another project's page, and update the table above. Leave the folder where it is so links keep working.

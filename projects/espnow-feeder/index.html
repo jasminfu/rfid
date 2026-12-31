@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ESPNow Automated Feeder for Bird Cognition | RFID Bird Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RFID feeders that open for the right bird and share visits by radio, for spatial and reversal learning trials.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="project-header">
+      <a href="../../">&larr; All projects</a>
+      <p class="project-title">ESPNow Automated Feeder for Bird Cognition</p>
+      <div class="tags"><a class="tag" href="../../?tag=electronics">electronics</a><a class="tag" href="../../?tag=feeder">feeder</a></div>
+      <p class="downloads"><b>Downloads</b></p>
+      <ul>
+        <li><a href="firmware/espnow_worker2/espnow_worker2.ino" download>Arduino code for each feeder or perch (XIAO ESP32-S3)</a></li>
+      </ul>
+    </header>
+
+<h1 id="introduction">Introduction</h1>
+<p>This project is a group of automated feeders for studying bird cognition, such as spatial and reversal learning. Each feeder reads a bird's PIT tag and opens or closes with a servo motor. The feeders share visits with each other by radio using ESP-NOW, so they do not need a Wi-Fi network.</p>
+
+<h1 id="how-it-works">How it works</h1>
+<h2 id="trials">Trials</h2>
+<p>Each bird has a schedule of feeders. When a bird makes 10 correct visits out of its last 12, its correct feeder changes to the next one in its schedule.</p>
+<p>A device can also be set up as a perch. A perch records and shares visits, but does not feed birds or count in trials.</p>
+<h2 id="feeding-modes">Feeding modes</h2>
+<table><thead>
+  <tr><th>Mode</th><th>What the feeder does</th></tr>
+</thead><tbody>
+  <tr><td>A (All)</td><td>Feeds everyone</td></tr>
+  <tr><td>O (Open)</td><td>Feeds tagged birds</td></tr>
+  <tr><td>C (Close)</td><td>Does not feed tagged birds</td></tr>
+  <tr><td>T (Target)</td><td>Feeds birds whose tag matches</td></tr>
+  <tr><td>R (Restrict)</td><td>Does not feed birds whose tag matches</td></tr>
+</tbody></table>
+
+<h1 id="electronics">Electronics</h1>
+<p>Coming soon.</p>
+
+<h1 id="code">Code</h1>
+<h2 id="install-libraries">Install libraries</h2>
+<p>Install the ESP32 boards package in the Arduino IDE and choose XIAO_ESP32S3 as the board. Then install these libraries:</p>
+<ul>
+  <li>RTClib (by Adafruit)</li>
+  <li>ESP32Servo</li>
+</ul>
+<h2 id="before-you-upload">Before you upload</h2>
+<ul>
+  <li>Replace the IDs in <code>checkTags</code> with your own check tags.</li>
+  <li>Change <code>AP_PASSWORD</code> to your own Wi-Fi password.</li>
+</ul>
+<h2 id="setup-files">Setup files</h2>
+<p>Every device needs the same two files. Upload them on the feeder's Wi-Fi page.</p>
+<ul>
+  <li><code>feeders.csv</code>: one row for each device, with the columns <code>feeder_id,mac,type</code>. The type is <code>feeder</code> or <code>perch</code>.</li>
+  <li><code>birds.csv</code>: one row for each bird, with its tag and its schedule of feeders. Separate the feeders with <code>&gt;</code>, for example <code>F1&gt;F2</code>.</li>
+</ul>
+
+<h1 id="building-the-feeder">Building the feeder</h1>
+<p>Coming soon.</p>
+  </main>
+  <nav id="sidebar" aria-label="On this page"></nav>
+  <script src="../../assets/script.js"></script>
+</body>
+</html>

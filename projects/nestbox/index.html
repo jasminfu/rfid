@@ -2,18 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Passive Nest Box Monitoring with 125kHz RFID Logger | RFID Bird Projects</title>
+  <title>Nest Box | RFID Bird Projects</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A nest box that reads 125kHz PIT tags at the entrance and logs temperature inside the box.">
+  <meta name="description" content="A nest box logger that records 125kHz PIT tag visits and temperature, with settings and downloads over Wi-Fi.">
   <link rel="stylesheet" href="../../assets/styles.css">
 </head>
 <body>
   <main class="page">
     <header class="project-header">
       <a href="../../">&larr; All projects</a>
-      <p class="project-title">Passive Nest Box Monitoring with 125kHz RFID Logger</p>
-      <div class="tags"><a class="tag" href="../../?tag=enclosures">enclosures</a><a class="tag" href="../../?tag=electronics">electronics</a><a class="tag" href="../../?tag=nestbox">nestbox</a><a class="tag tag-archived" href="../../?tag=archived">archived</a></div>
-      <p class="archived-note"><b>Archived.</b> This project is no longer being developed. It is kept here for reference.</p>
+      <p class="project-title">Nest Box</p>
+      <div class="tags"><a class="tag" href="../../?tag=enclosures">enclosures</a><a class="tag" href="../../?tag=electronics">electronics</a><a class="tag" href="../../?tag=nestbox">nestbox</a></div>
       <p class="downloads"><b>Downloads</b></p>
       <ul>
         <li><a href="firmware/nestbox/nestbox.ino" download>Arduino code for the XIAO ESP32-S3</a></li>
@@ -22,20 +21,61 @@
     </header>
 
 <h1 id="introduction">Introduction</h1>
-      <p>This page showcases our RFID nest box, which reads 125kHz PIT tags, monitors motion occurring inside the nest box, logs temperature data every 20 minutes, and takes a picture of the nest box contents when motion is detected.</p>
-      <p>These nest boxes are designed to monitor nests and study parental provisioning of Eastern Bluebirds, but the size can easily be adapted to study other species.</p>
-      <p>Power can be adapted to the study area and needs, as the nest box can function with a solar panel or a 12V battery with corresponding wiring adjustments</p>
-      <h2 id="preview">Preview</h2>
-      <p><img src="images/nestbox.jpeg" style="width:560px; height: auto;">
-      <br>An image of our nest box deployed at Panola Mountain State Park. An RFID antenna is embedded at the entrance of the box. A PIT tagged bird will be detected every time it perches or moves through the nest box.</p>
-      <p><img src="images/battery.jpeg" style="width:560px; height: auto;"> <img src="images/solar.jpeg" style="width:560px; height: auto;">
-      <br>Power can be adapted to the study area and needs, as the nest box can function with a solar panel or a 12V battery with corresponding wiring adjustments.<br>Our solar panel faces the south and functions with a mppt solar charging board optimized for the one cell Lifepo4 battery.</p>
-      <p><img src="images/probe.jpeg"><br>A temperature probe logs the interior temperature of the nest box every 20 minutes.</p>
-      <p><img src="images/campir.jpeg"><br>A PIR motion sensor, a small camera and infrared light bulbs to illuminate the interior of the nest box point towards the bottom of the box. They are encased in a project box with a transparent lid, along with the microcontroller, to protect the electronic components.<br>
-      The cables sticking out of the project box lead to the RFID antenna, temperature probe and power system. They are connected to the project box with aviation connectors, which are waterproof.</p>
-      <p><img src="images/int.jpeg"><br>A closer look at the electronics of the system. The nest box relies on a Seeed Studio XIAO ESP32 S3 Sense, which comes with a camera, SD card module and WiFi functions. The green circuit board on the lower right is a WL-125, which reads 125kHz PIT tags. A real-time-clock (square-like circuit board next to the WL-125) with its own external battery is incorporated to keep time when the device is sleeping or suddenly loses power.</p>
-      <p><img src="images/summary.jpeg"><br>A bird's-eye view of all electronics. The Wagner Board is the solar charger.</p>
-      
+<p>This is the current version of our RFID nest box. It reads 125kHz PIT tags with a WL-125 module and logs the temperature. You can check the box, change its settings and download its data from a phone over Wi-Fi.</p>
+<p>It does not have the camera or motion sensor from our first version. See the <a href="../nestbox-pilot/">Nest Box Pilot</a> for that build.</p>
+
+<h1 id="what-it-records">What it records</h1>
+<p>Data is saved in the microcontroller's own storage as three csv files. Each file name starts with the Box ID.</p>
+<ul>
+  <li><b>RFID log</b> (<code>_rfidlog.csv</code>): the tag, the time it entered and left, how long it stayed, and the temperature when it left.</li>
+  <li><b>Temperature log</b> (<code>_temphum.csv</code>): a temperature reading about every 30 minutes, day and night.</li>
+  <li><b>Housekeeping log</b> (<code>_house.csv</code>): startups, changes to settings, and errors.</li>
+</ul>
+<p>The box sleeps at night to save power, by default from 7:30 PM to 5:30 AM. Tags are not logged while it sleeps.</p>
+
+<h1 id="using-the-box">Using the box</h1>
+<h2 id="connect-to-the-wi-fi">Connect to the Wi-Fi</h2>
+<ol>
+  <li>Scan a check tag, or press the button connected to GPIO 0. This turns on the Wi-Fi for 90 seconds.</li>
+  <li>Join the box's Wi-Fi network on your phone. The network name is the Box ID (<code>nestbox</code> until you change it).</li>
+  <li>Open <code>http://192.168.4.1</code> in your browser.</li>
+  <li>Press "Keep Wi-Fi on" if you need more time.</li>
+</ol>
+<h2 id="what-you-can-do">What you can do</h2>
+<ul>
+  <li>Download or delete log files. Deleting the current RFID log requires the Wi-Fi password.</li>
+  <li>Set the clock from your phone.</li>
+  <li>Change the sleep and wake times.</li>
+  <li>Switch between INCUBATION and NESTLING. The change is noted in the housekeeping log.</li>
+  <li>Change the Box ID and Wi-Fi password.</li>
+</ul>
+
+<h1 id="code">Code</h1>
+<h2 id="install-libraries">Install libraries</h2>
+<p>Install the ESP32 boards package in the Arduino IDE and choose XIAO_ESP32S3 as the board. Then install these libraries:</p>
+<ul>
+  <li>RTClib (by Adafruit)</li>
+  <li>OneWire</li>
+  <li>DallasTemperature</li>
+</ul>
+<h2 id="before-you-upload">Before you upload</h2>
+<ul>
+  <li>Replace the IDs in <code>checkTags</code> with your own check tags.</li>
+  <li>Change <code>DEFAULT_PASS</code> to your own Wi-Fi password. The default is public because this code is public.</li>
+</ul>
+<h2 id="pin-connections">Pin connections</h2>
+<p>These are the pins used in the code.</p>
+<table><thead>
+  <tr><th>Connection</th><th>ESP32-S3 pin</th></tr>
+</thead><tbody>
+  <tr><td>Serial receive (from the WL-125)</td><td>GPIO 44</td></tr>
+  <tr><td>Serial transmit</td><td>GPIO 43</td></tr>
+  <tr><td>WL-125 on/off control (low = on)</td><td>GPIO 1</td></tr>
+  <tr><td>WL-125 reset</td><td>GPIO 2</td></tr>
+  <tr><td>DS18B20 temperature sensor</td><td>GPIO 4</td></tr>
+  <tr><td>Wi-Fi button</td><td>GPIO 0</td></tr>
+  <tr><td>DS3231 real-time clock</td><td>Default I2C pins (SDA, SCL)</td></tr>
+</tbody></table>
   </main>
   <nav id="sidebar" aria-label="On this page"></nav>
   <script src="../../assets/script.js"></script>

@@ -7,8 +7,9 @@ Instructions, code and design files for building RFID devices for ecological res
 | Project | Tags | Files |
 |---|---|---|
 | [PVC Tube Feeder](projects/pvc-feeder/) | `enclosures` `feeder` | [Feeder insert for 3D printing (STL)](projects/pvc-feeder/hardware/FeederInsert.stl) |
+| [Nest Box](projects/nestbox/) | `enclosures` `electronics` `nestbox` | [Arduino code for the XIAO ESP32-S3](projects/nestbox/firmware/nestbox/nestbox.ino), [WL-125 carrier board (Gerber files)](projects/nestbox/hardware/wl125_carrier_gerber.zip) |
 | [Adafruit + WL134 RFID Logger](projects/wl134-logger/) | `electronics` `feeder` `archived` | [Arduino code for the RP2040 Adalogger](projects/wl134-logger/firmware/rp2040_wl134/rp2040_wl134.ino) |
-| [Passive Nest Box Monitoring with 125kHz RFID Logger](projects/nestbox/) | `enclosures` `electronics` `nestbox` `archived` | [Arduino code for the XIAO ESP32-S3](projects/nestbox/firmware/nestbox/nestbox.ino), [WL-125 carrier board (Gerber files)](projects/nestbox/hardware/wl125_carrier_gerber.zip) |
+| [Nest Box Pilot](projects/nestbox-pilot/) | `enclosures` `electronics` `nestbox` `archived` | |
 
 Projects without the `archived` tag are current.
 

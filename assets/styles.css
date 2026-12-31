@@ -239,6 +239,15 @@ button.tag[aria-pressed="true"] {
   object-fit: cover;
 }
 
+.card-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 170px;
+  background: #eef3f6;
+  color: #5f6b73;
+}
+
 .card-archived img {
   filter: grayscale(70%);
   opacity: 0.75;

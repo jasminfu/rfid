@@ -11,7 +11,7 @@ Instructions, code and design files for building RFID devices for ecological res
 | [Adafruit + WL134 RFID Logger](projects/wl134-logger/) | `electronics` `feeder` `archived` | [Arduino code for the RP2040 Adalogger](projects/wl134-logger/firmware/rp2040_wl134/rp2040_wl134.ino) |
 | [Nest Box Pilot](projects/nestbox-pilot/) | `enclosures` `electronics` `nestbox` `archived` | |
 
-Projects without the `archived` tag are current.
+Projects with the `archived` tag not longer being updated.
 
 ## How this repository is organized
 

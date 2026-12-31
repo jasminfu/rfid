@@ -277,7 +277,7 @@ button.tag[aria-pressed="true"] {
   margin: 12px 0;
 }
 
-.archived-note {
+.archived-note, .note {
   max-width: 700px;
   padding: 10px 14px;
   border-left: 4px solid #999;

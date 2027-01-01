@@ -82,9 +82,57 @@
 <p>Coming soon.</p>
 <h2 id="connect-the-antenna">Connect the antenna</h2>
 <p>Solder a 2-pin JST-XH connector or screw terminal (2.54mm pitch) into the holes labeled ANTA and ANTB. Then follow the <a href="../antenna-cable/">Antenna Cable</a> instructions.</p>
-<h2 id="connect-the-battery">Connect the battery</h2>
-<p class="note"><b>Do not connect a 12V battery to this board.</b> The XT30 power input goes straight to the 3.3V parts, with no voltage converter in between. The battery instructions for our other loggers do not apply here.</p>
-<p>Battery instructions coming soon.</p>
+
+<h1 id="power">Power</h1>
+<p>There are two ways to power the logger. Choose one:</p>
+<ul>
+  <li><a href="#solar-deployment">Solar</a>: a 3.2V battery cell that is charged by a solar panel.</li>
+  <li><a href="#battery-deployment">Battery only</a>: a 12V battery with a buck converter. You swap the battery when it runs low.</li>
+</ul>
+<p class="note"><b>Never connect 5V or 12V to the XT30 power input.</b> It goes straight to the 3.3V parts, with no voltage converter in between. The ESP32-S3 can be damaged above 3.6V.</p>
+<p class="note"><b>Unplug the battery before you connect the logger to USB.</b></p>
+
+<h2 id="solar-deployment">Solar deployment</h2>
+<h3 id="solar-parts">Parts</h3>
+<ul>
+  <li>Gotion 32140 LiFePO4 battery cell (3.2V, 15Ah)</li>
+  <li>Solar panel</li>
+  <li>Solar charging board made for a <b>one-cell LiFePO4</b> battery. Chargers for other lithium batteries use a higher voltage and are not safe for this cell.</li>
+  <li>Inline fuse</li>
+  <li>XT30 connector</li>
+</ul>
+<h3 id="solar-connections">Connections</h3>
+<p>Solar panel &rarr; solar charging board &rarr; fuse and battery cell &rarr; XT30 on the carrier board</p>
+<ol>
+  <li>Put the fuse on the positive wire, close to the battery cell.</li>
+  <li>Connect the battery cell to the battery terminals of the charging board, then connect the solar panel to its solar terminals. Do not connect the solar panel to the carrier board.</li>
+  <li>Before plugging in the XT30, use a multimeter to check that + and - are the right way around and that the voltage is between 3.0V and 3.6V.</li>
+  <li>Plug in the XT30.</li>
+</ol>
+<p>Photos and wiring details for the charging board coming soon.</p>
+
+<h2 id="battery-deployment">Battery deployment</h2>
+<h3 id="battery-parts">Parts</h3>
+<ul>
+  <li>Dr. Prepare 12V LiFePO4 battery</li>
+  <li>3.3V <b>or</b> 5V buck converter with a fixed output, rated for at least 15V input</li>
+  <li>Fuse, spade connectors and DC connectors, as in the <a href="../wl134-logger/#electronic-parts-list">WL134 parts list</a></li>
+  <li>For a 3.3V buck: XT30 connector</li>
+  <li>For a 5V buck: Schottky diode rated for at least 1A</li>
+</ul>
+<h3 id="battery-connections">Connections</h3>
+<ol>
+  <li>Build the battery cable by following the <a href="../wl134-logger/#the-battery">WL134 battery instructions</a>. Stop before "Connect the battery to the board".</li>
+  <li>Solder the male DC connector to the input of the buck: red to VIN (IN +), black to GND (IN -).</li>
+  <li>Connect the battery to the buck only, and use a multimeter to check its output voltage. Then unplug the battery.</li>
+  <li>Connect the buck's output. <b>Where it goes depends on your buck:</b>
+    <ul>
+      <li><b>3.3V buck</b>: output + to XT30 +, and GND to XT30 -.</li>
+      <li><b>5V buck</b>: output + to the <b>5V pin of the XIAO ESP32-S3, not the XT30</b>. Put the diode in this wire, with its stripe facing the XIAO. Connect GND to XT30 - or a GND pin. The XIAO then makes the 3.3V for the rest of the board.</li>
+    </ul>
+  </li>
+  <li>Plug the battery cable into the buck's DC connector.</li>
+</ol>
   </main>
   <nav id="sidebar" aria-label="On this page"></nav>
   <script src="../../assets/script.js"></script>

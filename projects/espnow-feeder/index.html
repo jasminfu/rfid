@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ESPNow Automated Feeder for Bird Cognition | RFID Bird Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RFID feeders that open for the right bird and share visits by radio, for spatial and reversal learning trials.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="project-header">
+      <a href="../../">&larr; All projects</a>
+      <p class="project-title">ESPNow Automated Feeder for Bird Cognition</p>
+      <div class="tags"><a class="tag" href="../../?tag=electronics">electronics</a><a class="tag" href="../../?tag=feeder">feeder</a></div>
+      <p class="downloads"><b>Downloads</b></p>
+      <ul>
+        <li><a href="firmware/espnow_worker2/espnow_worker2.ino" download>Arduino code for each feeder or perch (XIAO ESP32-S3)</a></li>
+        <li><a href="hardware/wl_carrier_2_gerber.zip" download>5V ESP32-S3 feeder board (Gerber files)</a></li>
+      </ul>
+    </header>
+
+<h1 id="introduction">Introduction</h1>
+<p>This project is a group of automated feeders for studying bird cognition, such as spatial and reversal learning. Each feeder reads a bird's PIT tag and opens or closes with a servo motor. The feeders share visits with each other by radio using ESP-NOW, so they do not need a Wi-Fi network.</p>
+
+<h1 id="how-it-works">How it works</h1>
+<h2 id="trials">Trials</h2>
+<p>Each bird has a schedule of feeders. When a bird makes 10 correct visits out of its last 12, its correct feeder changes to the next one in its schedule.</p>
+<p>A device can also be set up as a perch. A perch records and shares visits, but does not feed birds or count in trials.</p>
+<h2 id="feeding-modes">Feeding modes</h2>
+<table><thead>
+  <tr><th>Mode</th><th>What the feeder does</th></tr>
+</thead><tbody>
+  <tr><td>A (All)</td><td>Feeds everyone</td></tr>
+  <tr><td>O (Open)</td><td>Feeds tagged birds</td></tr>
+  <tr><td>C (Close)</td><td>Does not feed tagged birds</td></tr>
+  <tr><td>T (Target)</td><td>Feeds birds whose tag matches</td></tr>
+  <tr><td>R (Restrict)</td><td>Does not feed birds whose tag matches</td></tr>
+</tbody></table>
+
+<h1 id="electronics">Electronics</h1>
+<p>Each feeder uses our 5V ESP32-S3 feeder board (<code>wl_carrier_2</code>). It connects a XIAO ESP32-S3 to a WL-125 RFID module (125kHz), a servo motor and a clock.</p>
+<p><img src="images/board.jpg" width="560" alt="Computer drawing of the feeder board, showing the XT30 power input, XIAO ESP32-S3, WL-125, clock, servo and antenna connections"><br>A computer drawing of the feeder board.</p>
+<h2 id="parts-soldered-to-the-board">Parts soldered to the board</h2>
+<p>The labels match the ones printed on the board. You need one of each.</p>
+<table><thead>
+  <tr><th>Label</th><th>Part</th><th>Part number</th></tr>
+</thead><tbody>
+  <tr><td>0.1uF</td><td>100nF capacitor, 0805</td><td>CL21B104KCFNNNE</td></tr>
+  <tr><td>100nF</td><td>100nF capacitor, 0805</td><td>CL21B104KCFNNNE</td></tr>
+  <tr><td>1uF</td><td>1uF capacitor, 0805</td><td>CC0805KKX7R9BB105</td></tr>
+  <tr><td>10uF</td><td>10uF capacitor, 0805</td><td>CL21A106KAYNNNE</td></tr>
+  <tr><td>470uF 10V</td><td>470uF 10V capacitor, 8 x 10.5mm</td><td>EEE-FK1A471AP</td></tr>
+  <tr><td>1000uF 10V</td><td>1000uF 10V capacitor, 10 x 10.5mm</td><td>EEE-FK1A102AP</td></tr>
+  <tr><td>1K</td><td>1K resistor, 0805</td><td>RC0805FR-071KL</td></tr>
+  <tr><td>4.7K</td><td>4.7K resistor, 0805</td><td>RC0805FR-074K7L</td></tr>
+  <tr><td>100K</td><td>100K resistor, 0805</td><td>RC0805FR-07100KL</td></tr>
+  <tr><td>1M</td><td>1M resistor, 0805</td><td>RC0805FR-071ML</td></tr>
+  <tr><td>R11</td><td>1 ohm resistor, 2512, at least 1W</td><td>RC2512FK-071RL</td></tr>
+  <tr><td>SBD</td><td>SS34 Schottky diode, SMA</td><td>SS34</td></tr>
+  <tr><td>AO3401A</td><td>AO3401A transistor, SOT-23 (turns the WL-125 on and off)</td><td>AO3401A</td></tr>
+  <tr><td>XT30PW-M</td><td>XT30PW-M power connector</td><td>XT30PW-M30.G.Y</td></tr>
+  <tr><td>XIAO ESP32S3</td><td>Seeed Studio XIAO ESP32-S3</td><td>113991114</td></tr>
+  <tr><td>WL125 RFID Module</td><td>9-pin female header (2.54mm pitch)</td><td>PPTC091LFBN-RC</td></tr>
+  <tr><td>DS3231</td><td>5-pin header (2.54mm pitch)</td><td></td></tr>
+  <tr><td>SERVO</td><td>3-pin male header (2.54mm pitch)</td><td></td></tr>
+  <tr><td>SENSOR</td><td>3-pin header (2.54mm pitch), optional. This code does not use it.</td><td></td></tr>
+  <tr><td>ANTENNA</td><td>2-pin JST-XH connector or screw terminal (2.54mm pitch)</td><td></td></tr>
+</tbody></table>
+<p>The two rows of 7 holes beside the XIAO are extra connections to its pins. You can leave them empty.</p>
+<h2 id="other-parts">Other parts</h2>
+<ul>
+  <li>WL-125 RFID module (125kHz) and its antenna</li>
+  <li>DS3231 real-time clock module, with its battery</li>
+  <li>5V servo motor</li>
+  <li>Parts for the <a href="../antenna-cable/">antenna cable</a></li>
+  <li>Parts for <a href="../solar-power/#5v-boards">solar power</a></li>
+</ul>
+<h2 id="connect-the-servo">Connect the servo</h2>
+<p>Plug the servo into SERVO: ground to -, power to + and signal to SIG.</p>
+<h2 id="connect-the-antenna">Connect the antenna</h2>
+<p>Follow the <a href="../antenna-cable/">Antenna Cable</a> instructions.</p>
+<h2 id="power">Power</h2>
+<p><b>Connect 5V to the XT30, and never 12V.</b> Match the + and - printed on the board. For solar, follow the <a href="../solar-power/#5v-boards">5V board instructions</a>.</p>
+
+<h1 id="code">Code</h1>
+<p>This code is for deployments that do not use LoRa.</p>
+<h2 id="install-libraries">Install libraries</h2>
+<p>Install the ESP32 boards package in the Arduino IDE and choose XIAO_ESP32S3 as the board. Then install these libraries:</p>
+<ul>
+  <li>RTClib (by Adafruit)</li>
+  <li>ESP32Servo</li>
+</ul>
+<h2 id="before-you-upload">Before you upload</h2>
+<ul>
+  <li>Replace the IDs in <code>checkTags</code> with your own check tags.</li>
+  <li>Change <code>AP_PASSWORD</code> to your own Wi-Fi password.</li>
+</ul>
+<h2 id="pin-connections">Pin connections</h2>
+<p>These are the pins used in the code. They match our 5V ESP32-S3 feeder board (<code>wl_carrier_2</code>).</p>
+<table><thead>
+  <tr><th>Connection</th><th>ESP32-S3 pin</th></tr>
+</thead><tbody>
+  <tr><td>Servo signal</td><td>GPIO 1 (D0)</td></tr>
+  <tr><td>Serial receive (from the WL-125)</td><td>GPIO 44 (D7)</td></tr>
+  <tr><td>WL-125 reset</td><td>GPIO 7 (D8)</td></tr>
+  <tr><td>WL-125 on/off control (low = on)</td><td>GPIO 8 (D9)</td></tr>
+  <tr><td>DS3231 real-time clock</td><td>SDA: GPIO 5 (D4), SCL: GPIO 6 (D5)</td></tr>
+</tbody></table>
+<h2 id="setup-files">Setup files</h2>
+<p>Every device needs the same two files. Upload them on the feeder's Wi-Fi page.</p>
+<ul>
+  <li><code>feeders.csv</code>: one row for each device, with the columns <code>feeder_id,mac,type</code>. The type is <code>feeder</code> or <code>perch</code>.</li>
+  <li><code>birds.csv</code>: one row for each bird, with its tag and its schedule of feeders. Separate the feeders with <code>&gt;</code>, for example <code>F1&gt;F2</code>.</li>
+</ul>
+
+<h1 id="building-the-feeder">Building the feeder</h1>
+<p>Coming soon.</p>
+  </main>
+  <nav id="sidebar" aria-label="On this page"></nav>
+  <script src="../../assets/script.js"></script>
+</body>
+</html>

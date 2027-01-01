@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Antenna Cable | RFID Bird Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How to connect an RFID antenna to your board with a waterproof connector through the project box.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="project-header">
+      <a href="../../">&larr; All projects</a>
+      <p class="project-title">Antenna Cable</p>
+      <div class="tags"><a class="tag" href="../../?tag=electronics">electronics</a></div>
+    </header>
+
+<h1 id="introduction">Introduction</h1>
+<p>These steps connect the factory antenna of your RFID module to your board, with a waterproof aviation connector through the wall of the project box. They are shared by these projects:</p>
+<ul>
+  <li><a href="../esp32s3-wl125-logger/">ESP32S3 + WL125 RFID Logger</a></li>
+  <li><a href="../ww124k-logger/">WW-124K RFID Logger + RP2040 Adalogger Carrier Board</a></li>
+  <li><a href="../espnow-feeder/">ESPNow Automated Feeder for Bird Cognition</a></li>
+  <li><a href="../wl134-logger/">Adafruit + WL134 RFID Logger</a></li>
+</ul>
+<p>Use the antenna that is made for your RFID module.</p>
+
+<h1 id="parts-and-tools">Parts and tools</h1>
+<p>Purchase links for most of these parts are in the <a href="../wl134-logger/#electronic-parts-list">WL134 parts list</a>.</p>
+<ul>
+  <li>Factory antenna for your RFID module</li>
+  <li>2-pin aviation connector (both ends)</li>
+  <li>2-pin JST-XH connector with wires, or a 2-pin screw terminal (2.54mm pitch)</li>
+  <li>22AWG 2-conductor stranded wire</li>
+  <li>Heat shrinkable braided sleeve, and electrical tape or shrink tubing</li>
+  <li>Soldering iron, wire strippers, heat gun and a small screwdriver</li>
+</ul>
+
+<h1 id="build-the-cable">Build the cable</h1>
+<h2 id="solder-wires-of-male-jst-connector-onto-male-end-of-aviation-connector">Solder wires of male JST connector onto male end of aviation connector</h2>
+<p><b>If your board has a screw terminal</b>, use two stranded wires here instead of the JST connector. Leave the ends that go to the board bare.</p>
+<p>The aviation connector provides a watertight connection from the inside to the outside of your electrical/project box.</p>
+<p>The pictured connector will be on the inside of your project box.</p>
+<img src="images/final_jst_aviation.jpg" width="200" alt="JST connector wires soldered to an aviation connector">
+<p><a href="https://www.youtube.com/watch?v=vxILc7VsF4s&pp=ygUZc29sZGVyIGF2aWF0aW9uIGNvbm5lY3Rvcg%3D%3D">This video</a> provides a demonstration on how to solder wires into aviation connector cups.</p>
+<ol><li>If not tinned already, tin the ends of the stranded wires on the male end of the JST connector.</li>
+<li>Tin the connector cups on the aviation connector.</li>
+<li>With a soldering iron, poke the ends of the JST connector into the aviation connector cups.</li></ol>
+<h2 id="solder-factory-antenna-onto-wires">Solder factory antenna onto wires</h2>
+<img src="images/antenna_wire.jpg" width="200" alt="Antenna wires soldered to stranded wire">
+<p>Parallel wires are recommended for neatness but here I am using 22AWG silicone stranded wire (Do not use solid core wire).</p>
+<ol><li>Strip a little bit of insulation from your 2 wires</li>
+<li>Stick one end of your antenna into a wire. Stick another end into the other wire.</li>
+<li>Solder to form a connection between your antenna wires and the stranded wire.</li>
+<li>Wrap the point of connection the antenna wires and stranded wires with electrical tape or shrink tubing to protect it.</li></ol>
+<h2 id="solder-ends-of-the-antenna-wires-into-cannon-plug-of-the-aviation-connector">Solder ends of the antenna wires into cannon plug of the aviation connector</h2>
+<p>This cable will be on the outside of your project box.</p>
+<img src="images/antenna_cable.jpg" width="200" alt="Finished antenna cable in a braided sheath">
+<ol><li>Insert the part of your antenna wires that will be exposed to the outside into the braided cable sheath (or heat shrink tubing). Use a heat gun to shrink the tubing.</li>
+<li>Unscrew the cannon plug of the aviation connector from the metal body. Then thread your antenna cable through the metal body (you may need to unscrew the bracket to get the cable to fit).</li>
+<img src="images/metal_body.jpg" width="200" alt="Antenna cable threaded through the metal body of the aviation connector">
+<li>Solder the antenna wires onto the metal ends of the cannon plug.</li>
+<img src="images/cannon_solder.jpg" width="200" alt="Antenna wires soldered to the cannon plug">
+<li>Screw the cannon plug back together. Insert the male end of the aviation connector into the female end.</li></ol>
+
+<h1 id="connect-the-cable-to-your-board">Connect the cable to your board</h1>
+<table><thead>
+  <tr><th>Board</th><th>Where the antenna connects</th><th>Connector</th></tr>
+</thead><tbody>
+  <tr><td>WL-125 carrier board</td><td>The two holes labeled ANTENNA</td><td>JST or screw terminal</td></tr>
+  <tr><td>5V ESP32-S3 feeder board</td><td>The two holes labeled ANTENNA</td><td>JST or screw terminal</td></tr>
+  <tr><td>WW-124K carrier board</td><td>The two holes labeled ANTENNA</td><td>JST or screw terminal</td></tr>
+  <tr><td>WL-134 module</td><td>ANT1 and ANT2</td><td>JST</td></tr>
+</tbody></table>
+<ul>
+  <li><b>JST</b>: plug the male JST connector into the female JST connector on the board.</li>
+  <li><b>Screw terminal</b>: put one bare wire into each side of the terminal and tighten the screws. Tug each wire gently to check that it is held.</li>
+</ul>
+<p>Either antenna wire can go to either side.</p>
+  </main>
+  <nav id="sidebar" aria-label="On this page"></nav>
+  <script src="../../assets/script.js"></script>
+</body>
+</html>

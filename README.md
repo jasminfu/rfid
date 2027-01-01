@@ -11,7 +11,7 @@ Instructions, code and design files for building RFID devices for ecological res
 | [WW-124K RFID Logger + RP2040 Adalogger Carrier Board](projects/ww124k-logger/) | `electronics` | [Carrier board (Gerber files)](projects/ww124k-logger/hardware/ww124k_gerbers.zip), [Arduino code (shared with WL134)](projects/wl134-logger/firmware/rp2040_wl134/rp2040_wl134.ino) |
 | [Antenna Cable](projects/antenna-cable/) | `electronics` | |
 | [Solar Power](projects/solar-power/) | `electronics` | |
-| [ESPNow Automated Feeder for Bird Cognition](projects/espnow-feeder/) | `electronics` `feeder` | [Arduino code](projects/espnow-feeder/firmware/espnow_worker2/espnow_worker2.ino) |
+| [ESPNow Automated Feeder for Bird Cognition](projects/espnow-feeder/) | `electronics` `feeder` | [Arduino code](projects/espnow-feeder/firmware/espnow_worker2/espnow_worker2.ino), [5V ESP32-S3 feeder board (Gerber files)](projects/espnow-feeder/hardware/wl_carrier_2_gerber.zip) |
 | [RFID Nest Box](projects/nestbox/) | `enclosures` `nestbox` | |
 | [Adafruit + WL134 RFID Logger](projects/wl134-logger/) | `electronics` `feeder` `archived` | [Arduino code for the RP2040 Adalogger](projects/wl134-logger/firmware/rp2040_wl134/rp2040_wl134.ino) |
 | [Nest Box Pilot](projects/nestbox-pilot/) | `enclosures` `electronics` `nestbox` `archived` | |

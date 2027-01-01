@@ -16,6 +16,7 @@
       <p class="downloads"><b>Downloads</b></p>
       <ul>
         <li><a href="firmware/espnow_worker2/espnow_worker2.ino" download>Arduino code for each feeder or perch (XIAO ESP32-S3)</a></li>
+        <li><a href="hardware/wl_carrier_2_gerber.zip" download>5V ESP32-S3 feeder board (Gerber files)</a></li>
       </ul>
     </header>
 
@@ -38,7 +39,49 @@
 </tbody></table>
 
 <h1 id="electronics">Electronics</h1>
-<p>Coming soon.</p>
+<p>Each feeder uses our 5V ESP32-S3 feeder board (<code>wl_carrier_2</code>). It connects a XIAO ESP32-S3 to a WL-125 RFID module (125kHz), a servo motor and a clock.</p>
+<p><img src="images/board.jpg" width="560" alt="Computer drawing of the feeder board, showing the XT30 power input, XIAO ESP32-S3, WL-125, clock, servo and antenna connections"><br>A computer drawing of the feeder board.</p>
+<h2 id="parts-soldered-to-the-board">Parts soldered to the board</h2>
+<p>The labels match the ones printed on the board. You need one of each.</p>
+<table><thead>
+  <tr><th>Label</th><th>Part</th><th>Part number</th></tr>
+</thead><tbody>
+  <tr><td>0.1uF</td><td>100nF capacitor, 0805</td><td>CL21B104KCFNNNE</td></tr>
+  <tr><td>100nF</td><td>100nF capacitor, 0805</td><td>CL21B104KCFNNNE</td></tr>
+  <tr><td>1uF</td><td>1uF capacitor, 0805</td><td>CC0805KKX7R9BB105</td></tr>
+  <tr><td>10uF</td><td>10uF capacitor, 0805</td><td>CL21A106KAYNNNE</td></tr>
+  <tr><td>470uF 10V</td><td>470uF 10V capacitor, 8 x 10.5mm</td><td>EEE-FK1A471AP</td></tr>
+  <tr><td>1000uF 10V</td><td>1000uF 10V capacitor, 10 x 10.5mm</td><td>EEE-FK1A102AP</td></tr>
+  <tr><td>1K</td><td>1K resistor, 0805</td><td>RC0805FR-071KL</td></tr>
+  <tr><td>4.7K</td><td>4.7K resistor, 0805</td><td>RC0805FR-074K7L</td></tr>
+  <tr><td>100K</td><td>100K resistor, 0805</td><td>RC0805FR-07100KL</td></tr>
+  <tr><td>1M</td><td>1M resistor, 0805</td><td>RC0805FR-071ML</td></tr>
+  <tr><td>R11</td><td>1 ohm resistor, 2512, at least 1W</td><td>RC2512FK-071RL</td></tr>
+  <tr><td>SBD</td><td>SS34 Schottky diode, SMA</td><td>SS34</td></tr>
+  <tr><td>AO3401A</td><td>AO3401A transistor, SOT-23 (turns the WL-125 on and off)</td><td>AO3401A</td></tr>
+  <tr><td>XT30PW-M</td><td>XT30PW-M power connector</td><td>XT30PW-M30.G.Y</td></tr>
+  <tr><td>XIAO ESP32S3</td><td>Seeed Studio XIAO ESP32-S3</td><td>113991114</td></tr>
+  <tr><td>WL125 RFID Module</td><td>9-pin female header (2.54mm pitch)</td><td>PPTC091LFBN-RC</td></tr>
+  <tr><td>DS3231</td><td>5-pin header (2.54mm pitch)</td><td></td></tr>
+  <tr><td>SERVO</td><td>3-pin male header (2.54mm pitch)</td><td></td></tr>
+  <tr><td>SENSOR</td><td>3-pin header (2.54mm pitch), optional. This code does not use it.</td><td></td></tr>
+  <tr><td>ANTENNA</td><td>2-pin JST-XH connector or screw terminal (2.54mm pitch)</td><td></td></tr>
+</tbody></table>
+<p>The two rows of 7 holes beside the XIAO are extra connections to its pins. You can leave them empty.</p>
+<h2 id="other-parts">Other parts</h2>
+<ul>
+  <li>WL-125 RFID module (125kHz) and its antenna</li>
+  <li>DS3231 real-time clock module, with its battery</li>
+  <li>5V servo motor</li>
+  <li>Parts for the <a href="../antenna-cable/">antenna cable</a></li>
+  <li>Parts for <a href="../solar-power/#5v-boards">solar power</a></li>
+</ul>
+<h2 id="connect-the-servo">Connect the servo</h2>
+<p>Plug the servo into SERVO: ground to -, power to + and signal to SIG.</p>
+<h2 id="connect-the-antenna">Connect the antenna</h2>
+<p>Follow the <a href="../antenna-cable/">Antenna Cable</a> instructions.</p>
+<h2 id="power">Power</h2>
+<p><b>Connect 5V to the XT30, and never 12V.</b> Match the + and - printed on the board. For solar, follow the <a href="../solar-power/#5v-boards">5V board instructions</a>.</p>
 
 <h1 id="code">Code</h1>
 <p>This code is for deployments that do not use LoRa.</p>

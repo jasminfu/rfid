@@ -24,6 +24,8 @@
 <p>This logger reads 125kHz PIT tags with a WL-125 module and logs the temperature. It is the electronics for our <a href="../nestbox/">RFID Nest Box</a>. You can check the logger, change its settings and download its data from a phone over Wi-Fi.</p>
 <p>It does not have the camera or motion sensor from our first nest box. See the <a href="../nestbox-pilot/">Nest Box Pilot</a> for that build.</p>
 
+<p><img src="images/board.jpg" width="560" alt="Computer drawing of the WL-125 carrier board, showing the XT30 power input, XIAO ESP32-S3, WL-125, clock, sensor and antenna connections"><br>A computer drawing of the carrier board.</p>
+
 <h1 id="what-it-records">What it records</h1>
 <p>Data is saved in the microcontroller's own storage as three csv files. Each file name starts with the Box ID.</p>
 <ul>
@@ -86,15 +88,15 @@
   <tr><td>10K</td><td>10K resistor, 0805</td><td>RC0805FR-0710KL</td></tr>
   <tr><td>100K</td><td>100K resistor, 0805</td><td>RC0805FR-07100KL</td></tr>
   <tr><td>4.7K</td><td>4.7K resistor, 0805 (needed for the temperature probe)</td><td>RC0805FR-074K7L</td></tr>
-  <tr><td>470uF 10V</td><td>470uF 10V capacitor, 8 x 10.5mm</td><td>EEE-FK1A471AP</td></tr>
+  <tr><td>100nF</td><td>100nF capacitor, 0805</td><td>CL21B104KCFNNNE</td></tr>
   <tr><td>1000uF 10V</td><td>1000uF 10V capacitor, 10 x 10.5mm</td><td>EEE-FK1A102AP</td></tr>
   <tr><td>A03401A</td><td>AO3401A transistor, SOT-23 (turns the WL-125 on and off)</td><td>AO3401A</td></tr>
-  <tr><td>XT30</td><td>XT30PW-M power connector</td><td>XT30PW-M30.G.Y</td></tr>
+  <tr><td>XT30PW-M</td><td>XT30PW-M power connector</td><td>XT30PW-M30.G.Y</td></tr>
   <tr><td>XIAO ESP32S3</td><td>Seeed Studio XIAO ESP32-S3</td><td>113991114</td></tr>
-  <tr><td>WL125 RFID</td><td>9-pin female header (2.54mm pitch)</td><td>PPTC091LFBN-RC</td></tr>
-  <tr><td>DS3231 RTC</td><td>5-pin header (2.54mm pitch)</td><td></td></tr>
-  <tr><td>SIG, +, -</td><td>3-pin JST-XH connector, screw terminal or header (2.54mm pitch)</td><td></td></tr>
-  <tr><td>ANTA, ANTB</td><td>2-pin JST-XH connector or screw terminal (2.54mm pitch)</td><td></td></tr>
+  <tr><td>WL125 RFID Module</td><td>9-pin female header (2.54mm pitch)</td><td>PPTC091LFBN-RC</td></tr>
+  <tr><td>DS3231</td><td>5-pin header (2.54mm pitch)</td><td></td></tr>
+  <tr><td>SENSOR</td><td>3-pin JST-XH connector, screw terminal or header (2.54mm pitch)</td><td></td></tr>
+  <tr><td>ANTENNA</td><td>2-pin JST-XH connector or screw terminal (2.54mm pitch)</td><td></td></tr>
 </tbody></table>
 <h2 id="other-parts">Other parts</h2>
 <ul>
@@ -109,10 +111,10 @@
 <h2 id="assemble-the-carrier-board">Assemble the carrier board</h2>
 <p>Coming soon.</p>
 <h2 id="connect-the-antenna">Connect the antenna</h2>
-<p>Solder a 2-pin JST-XH connector or screw terminal (2.54mm pitch) into the holes labeled ANTA and ANTB. Then follow the <a href="../antenna-cable/">Antenna Cable</a> instructions.</p>
+<p>Solder a 2-pin JST-XH connector or screw terminal (2.54mm pitch) into the holes labeled ANTENNA. Then follow the <a href="../antenna-cable/">Antenna Cable</a> instructions.</p>
 
 <h2 id="connect-the-temperature-probe">Connect the temperature probe</h2>
-<p>Connect the DS18B20 to the three holes next to the 470uF capacitor: data to SIG, power to + and ground to -.</p>
+<p>Connect the DS18B20 to the three holes labeled SENSOR: data to SIG, power to + and ground to -.</p>
 
 <h1 id="power">Power</h1>
 <p>There are two ways to power the logger. Choose one:</p>

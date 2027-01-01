@@ -77,11 +77,42 @@
   <tr><td>DS3231 real-time clock</td><td>Default I2C pins (SDA, SCL)</td></tr>
 </tbody></table>
 
+<h1 id="parts-list">Parts List</h1>
+<h2 id="parts-soldered-to-the-board">Parts soldered to the board</h2>
+<p>The labels match the ones printed on the carrier board. You need one of each.</p>
+<table><thead>
+  <tr><th>Label</th><th>Part</th><th>Part number</th></tr>
+</thead><tbody>
+  <tr><td>10K</td><td>10K resistor, 0805</td><td>RC0805FR-0710KL</td></tr>
+  <tr><td>100K</td><td>100K resistor, 0805</td><td>RC0805FR-07100KL</td></tr>
+  <tr><td>4.7K</td><td>4.7K resistor, 0805 (needed for the temperature probe)</td><td>RC0805FR-074K7L</td></tr>
+  <tr><td>470uF 10V</td><td>470uF 10V capacitor, 8 x 10.5mm</td><td>EEE-FK1A471AP</td></tr>
+  <tr><td>1000uF 10V</td><td>1000uF 10V capacitor, 10 x 10.5mm</td><td>EEE-FK1A102AP</td></tr>
+  <tr><td>A03401A</td><td>AO3401A transistor, SOT-23 (turns the WL-125 on and off)</td><td>AO3401A</td></tr>
+  <tr><td>XT30</td><td>XT30PW-M power connector</td><td>XT30PW-M30.G.Y</td></tr>
+  <tr><td>XIAO ESP32S3</td><td>Seeed Studio XIAO ESP32-S3</td><td>113991114</td></tr>
+  <tr><td>WL125 RFID</td><td>9-pin female header (2.54mm pitch)</td><td>PPTC091LFBN-RC</td></tr>
+  <tr><td>DS3231 RTC</td><td>5-pin header (2.54mm pitch)</td><td></td></tr>
+  <tr><td>SIG, +, -</td><td>3-pin JST-XH connector, screw terminal or header (2.54mm pitch)</td><td></td></tr>
+  <tr><td>ANTA, ANTB</td><td>2-pin JST-XH connector or screw terminal (2.54mm pitch)</td><td></td></tr>
+</tbody></table>
+<h2 id="other-parts">Other parts</h2>
+<ul>
+  <li>WL-125 RFID module (125kHz) and its antenna</li>
+  <li>DS3231 real-time clock module, with its battery</li>
+  <li>DS18B20 temperature probe</li>
+  <li>Parts for the <a href="../antenna-cable/">antenna cable</a></li>
+  <li>Parts for <a href="#power">solar or battery power</a></li>
+</ul>
+
 <h1 id="assembly">Assembly</h1>
 <h2 id="assemble-the-carrier-board">Assemble the carrier board</h2>
 <p>Coming soon.</p>
 <h2 id="connect-the-antenna">Connect the antenna</h2>
 <p>Solder a 2-pin JST-XH connector or screw terminal (2.54mm pitch) into the holes labeled ANTA and ANTB. Then follow the <a href="../antenna-cable/">Antenna Cable</a> instructions.</p>
+
+<h2 id="connect-the-temperature-probe">Connect the temperature probe</h2>
+<p>Connect the DS18B20 to the three holes next to the 470uF capacitor: data to SIG, power to + and ground to -.</p>
 
 <h1 id="power">Power</h1>
 <p>There are two ways to power the logger. Choose one:</p>
@@ -93,23 +124,8 @@
 <p class="note"><b>Unplug the battery before you connect the logger to USB.</b></p>
 
 <h2 id="solar-deployment">Solar deployment</h2>
-<h3 id="solar-parts">Parts</h3>
-<ul>
-  <li>Gotion 32140 LiFePO4 battery cell (3.2V, 15Ah)</li>
-  <li>Solar panel</li>
-  <li>Solar charging board made for a <b>one-cell LiFePO4</b> battery. Chargers for other lithium batteries use a higher voltage and are not safe for this cell.</li>
-  <li>Inline fuse</li>
-  <li>XT30 connector</li>
-</ul>
-<h3 id="solar-connections">Connections</h3>
-<p>Solar panel &rarr; solar charging board &rarr; fuse and battery cell &rarr; XT30 on the carrier board</p>
-<ol>
-  <li>Put the fuse on the positive wire, close to the battery cell.</li>
-  <li>Connect the battery cell to the battery terminals of the charging board, then connect the solar panel to its solar terminals. Do not connect the solar panel to the carrier board.</li>
-  <li>Before plugging in the XT30, use a multimeter to check that + and - are the right way around and that the voltage is between 3.0V and 3.6V.</li>
-  <li>Plug in the XT30.</li>
-</ol>
-<p>Photos and wiring details for the charging board coming soon.</p>
+<p>Follow the <a href="../solar-power/#3v-boards">3.3V board instructions</a> on the Solar Power page. They cover the bq25185 solar charger, the battery cell and how to choose a solar panel.</p>
+<p>This logger uses about 0.07A at 3.3V.</p>
 
 <h2 id="battery-deployment">Battery deployment</h2>
 <h3 id="battery-parts">Parts</h3>
@@ -125,7 +141,7 @@
   <li>Build the battery cable by following the <a href="../wl134-logger/#the-battery">WL134 battery instructions</a>. Stop before "Connect the battery to the board".</li>
   <li>Solder the male DC connector to the input of the buck: red to VIN (IN +), black to GND (IN -).</li>
   <li>Connect the battery to the buck only, and use a multimeter to check its output voltage. Then unplug the battery.</li>
-  <li>Connect the buck's output. <b>Where it goes depends on your buck:</b>
+  <li>Connect the buck's output, matching the + and - printed on the carrier board. <b>Where it goes depends on your buck:</b>
     <ul>
       <li><b>3.3V buck</b>: output + to XT30 +, and GND to XT30 -.</li>
       <li><b>5V buck</b>: output + to the <b>5V pin of the XIAO ESP32-S3, not the XT30</b>. Put the diode in this wire, with its stripe facing the XIAO. Connect GND to XT30 - or a GND pin. The XIAO then makes the 3.3V for the rest of the board.</li>

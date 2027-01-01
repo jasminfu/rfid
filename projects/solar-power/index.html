@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar Power | RFID Bird Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How to choose a solar panel and connect a solar charger and LiFePO4 battery to our loggers.">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="project-header">
+      <a href="../../">&larr; All projects</a>
+      <p class="project-title">Solar Power</p>
+      <div class="tags"><a class="tag" href="../../?tag=electronics">electronics</a></div>
+    </header>
+
+<h1 id="introduction">Introduction</h1>
+<p>All of our solar deployments use one Gotion 32140 LiFePO4 battery cell (3.2V, 15Ah). The charger depends on the voltage your board needs:</p>
+<ul>
+  <li><a href="#5v-boards">5V boards</a> use the Wagner solar charger: the <a href="../ww124k-logger/">WW-124K carrier board</a> and our 5V ESP32-S3 feeder board.</li>
+  <li><a href="#3v-boards">3.3V boards</a> use the Adafruit bq25185 solar charger: the WL-125 carrier board in the <a href="../esp32s3-wl125-logger/">ESP32S3 + WL125 RFID Logger</a>.</li>
+</ul>
+<p class="note"><b>Do not mix these up.</b> The 5V output of the Wagner charger will damage a 3.3V board.</p>
+
+<h1 id="choose-a-solar-panel">Choose a solar panel</h1>
+<p>The right size depends on how much power your device uses and how much sun your site gets.</p>
+<h2 id="how-much-power-our-devices-use">How much power our devices use</h2>
+<table><thead>
+  <tr><th>Device</th><th>Measured use</th><th>Per day</th></tr>
+</thead><tbody>
+  <tr><td>WL-125 carrier board (nest box)</td><td>0.07A at 3.3V</td><td>5.5Wh if on for 24 hours</td></tr>
+  <tr><td>5V ESP32-S3 feeder board</td><td>0.1A at 5V</td><td>8Wh if on for 16 hours</td></tr>
+</tbody></table>
+<p>For other devices, measure the current with a USB power meter or multimeter. Then multiply: volts x amps x hours on per day = Wh per day.</p>
+<h2 id="estimate-the-panel-size">Estimate the panel size</h2>
+<p>Look up the peak sun hours for your site in the darkest month of your study. Then:</p>
+<ul>
+  <li><b>Wagner charger</b>: panel watts = Wh per day &divide; peak sun hours x 2</li>
+  <li><b>bq25185 charger</b>: panel watts = Wh per day &divide; peak sun hours x 3</li>
+</ul>
+<p>The x 2 and x 3 are rough allowances for power lost in charging. The bq25185 loses more.</p>
+<p>For example, with 3 peak sun hours the feeder board needs about 5.5W (8 &divide; 3 x 2) and the nest box needs about 5.5W (5.5 &divide; 3 x 3). Use a larger panel if your site has shade or long cloudy periods.</p>
+<p>These are estimates. Test your setup at your site before relying on it.</p>
+<h2 id="how-long-the-battery-lasts-without-sun">How long the battery lasts without sun</h2>
+<p>A full cell holds about 48Wh. Using 80% of it, that is up to 7 days for the nest box or 4 to 5 days for the feeder board, before losses in the converters.</p>
+
+<h1 id="5v-boards">5V boards: Wagner charger</h1>
+<h2 id="5v-parts">Parts</h2>
+<ul>
+  <li><a href="https://github.com/wagiminator/Power-Boards/tree/master/Solar_Charger">Wagner LiFePO4 solar charger</a> (CN3801, with a 5V boost converter)</li>
+  <li>Gotion 32140 LiFePO4 battery cell</li>
+  <li>Inline fuse holder with a 5A fuse, the same as in the <a href="../wl134-logger/#electronic-parts-list">WL134 parts list</a></li>
+  <li>12V solar panel. The charger is set for panels that work best at 12V or more, and its charging chip accepts up to 28V.</li>
+  <li>Plug for your board: a male DC connector (2.1mm x 5.5mm) for the WW-124K, or an XT30 for the feeder board</li>
+</ul>
+<h2 id="5v-connections">Connections</h2>
+<ol>
+  <li>Put the fuse on the positive wire of the battery cell, close to the cell.</li>
+  <li>Connect the cell to <b>BAT</b>: positive to B+, negative to B-. Do not connect B- to any other ground, because that bypasses the battery protection.</li>
+  <li>Connect the solar panel to <b>VIN</b>.</li>
+  <li>Turn on the switch. Use a multimeter to check that <b>VOUT</b> is about 5V, and which side is +.</li>
+  <li>Turn off the switch, connect VOUT to your board's power input, and turn it back on.</li>
+</ol>
+
+<h1 id="3v-boards">3.3V boards: bq25185 charger</h1>
+<h2 id="3v-parts">Parts</h2>
+<ul>
+  <li><a href="https://www.adafruit.com/product/6091">Adafruit bq25185 charger</a> (product 6091)</li>
+  <li>3.3V buck converter that works from a 3V input, such as a TLV62569 breakout. The MPM3610 does not work here because it needs at least 4.5V.</li>
+  <li>Gotion 32140 LiFePO4 battery cell</li>
+  <li>Inline fuse holder with a 5A fuse, the same as in the <a href="../wl134-logger/#electronic-parts-list">WL134 parts list</a></li>
+  <li>5V to 7V solar panel. <b>Do not use a 12V panel.</b> It can go above 18V in the sun, which is the limit of this charger.</li>
+  <li>XT30 connector</li>
+</ul>
+<h2 id="set-the-charger-for-lifepo4">Set the charger for LiFePO4</h2>
+<p class="note"><b>Do this before connecting the battery.</b> The charger is set to 4.2V when you buy it, which is too high for a LiFePO4 cell.</p>
+<ol>
+  <li>Cut the <b>VS</b> jumper on the front, then solder the LiFePO4 (3.65V) jumper on the back. See the <a href="https://learn.adafruit.com/adafruit-bq25185-usb-dc-solar-lithium-ion-polymer-charger">Adafruit guide</a>.</li>
+  <li>Cut the <b>IS</b> jumper on the front, then solder the 1A jumper on the back. The default 500mA may be too slow to refill the cell each day.</li>
+</ol>
+<p>Adafruit also sells a bq25185 board with a 3.3V output (product 6092). It has no LiFePO4 jumper and charges to 4.2V, so do not use it with this cell as sold.</p>
+<h2 id="3v-connections">Connections</h2>
+<ol>
+  <li>Put the fuse on the positive wire of the battery cell, close to the cell.</li>
+  <li>Connect the cell to <b>BATT</b>. Check + and - against the labels, because battery plugs are not all wired the same way.</li>
+  <li>Connect <b>LOAD</b> to the input of the 3.3V buck. Do not connect LOAD straight to the carrier board, because it can reach 4.5V.</li>
+  <li>Connect the solar panel to <b>DCIN</b>.</li>
+  <li>With the panel in the sun, use a multimeter to check that the buck's output is no more than 3.6V.</li>
+  <li>Connect the buck's output to the XT30. Check that its + wire reaches the + printed on the carrier board before you plug it in.</li>
+</ol>
+
+<h1 id="using-solar-safely">Using solar safely</h1>
+<ul>
+  <li>Unplug solar and battery power before you connect a logger to USB.</li>
+  <li>Do not charge LiFePO4 cells below 0&deg;C (32&deg;F). These chargers do not check the temperature of the cell unless you add a sensor.</li>
+</ul>
+  </main>
+  <nav id="sidebar" aria-label="On this page"></nav>
+  <script src="../../assets/script.js"></script>
+</body>
+</html>

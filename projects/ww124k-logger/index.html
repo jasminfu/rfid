@@ -36,7 +36,8 @@
   <tr><td>DC barrel jack</td><td>Power input (4.5 to 21V)</td></tr>
   <tr><td>1000uF 10V capacitor</td><td>Connected across the 5V supply</td></tr>
   <tr><td>100K resistor (0805)</td><td>Connects the RFID module's ON/OFF pin to ground</td></tr>
-  <tr><td>2-pin header</td><td>Connects the antenna</td></tr>
+  <tr><td>2-pin JST-XH connector or screw terminal (2.54mm pitch)</td><td>Connects the antenna</td></tr>
+  <tr><td>12-pin and 16-pin male headers</td><td>Plug the board into the tripler</td></tr>
 </tbody></table>
 <p><b>Unplug the board from USB before using a battery or solar power.</b></p>
 <h2 id="pin-connections">Pin connections</h2>
@@ -60,7 +61,21 @@
 <h2 id="assemble-the-adafruit-boards">Assemble the Adafruit boards</h2>
 <p>Follow the <a href="../wl134-logger/#assemble-the-boards">WL134 assembly instructions</a> from the start until the note that says to stop, after "Stack Adafruit devices together". These steps include connecting the clock's SQW pin to GPIO 25.</p>
 <h2 id="assemble-the-carrier-board">Assemble the carrier board</h2>
-<p>Coming soon.</p>
+<p>Photos coming soon.</p>
+<ol>
+  <li>Solder the 100K resistor and the 1000uF capacitor. Match the capacitor's positive side to the + on the board.</li>
+  <li>Lay the MPM3610 flat on its outline, with its GND, 5V, VIN and EN holes over the matching pads. Solder through the holes.</li>
+  <li>Line up the WW-124K module with its pads, matching the pin labels, and solder each pin.</li>
+  <li>Solder the JST connector or screw terminal into the holes labeled ANTENNA.</li>
+  <li>Solder the DC barrel jack into the holes labeled POWER.</li>
+  <li>Solder the 12-pin and 16-pin male headers with the long pins pointing down, away from the parts.</li>
+  <li>Use a continuity tester to check that VIN and GND, and 5V and GND, are not connected to each other. A short beep while the capacitor charges is normal.</li>
+  <li>Plug the carrier board into the last slot of the tripler.</li>
+</ol>
+<h2 id="connect-the-antenna">Connect the antenna</h2>
+<p>Follow the <a href="../antenna-cable/">Antenna Cable</a> instructions.</p>
+<h2 id="connect-the-battery">Connect the battery</h2>
+<p>Follow the <a href="../wl134-logger/#the-battery">WL134 battery instructions</a>, with one change: the carrier board has a female DC jack, so put the <b>male</b> DC connector (2.1mm x 5.5mm, positive center) on your battery cable.</p>
   </main>
   <nav id="sidebar" aria-label="On this page"></nav>
   <script src="../../assets/script.js"></script>

@@ -16,9 +16,9 @@
     </header>
 
 <h1 id="introduction">Introduction</h1>
-<p>All of our solar deployments use one Gotion 32140 LiFePO4 battery cell (3.2V, 15Ah). The charger depends on the voltage your board needs:</p>
+<p>Our solar deployments use one Gotion 32140 LiFePO4 battery cell (3.2V, 15Ah). The charger depends on the voltage your board needs:</p>
 <ul>
-  <li><a href="#5v-boards">5V boards</a> use the Wagner solar charger: the <a href="../ww124k-logger/">WW-124K carrier board</a> and the 5V ESP32-S3 feeder board in the <a href="../espnow-feeder/">ESPNow Automated Feeder</a>.</li>
+  <li><a href="#5v-boards">5V boards</a> use the Wagner solar charger: the 5V ESP32-S3 feeder board in the <a href="../espnow-feeder/">ESPNow Automated Feeder</a>.</li>
   <li><a href="#3v-boards">3.3V boards</a> use the Adafruit bq25185 solar charger: the WL-125 carrier board in the <a href="../esp32s3-wl125-logger/">ESP32S3 + WL125 RFID Logger</a>.</li>
 </ul>
 <p class="note"><b>Do not mix these up.</b> The 5V output of the Wagner charger will damage a 3.3V board.</p>
@@ -53,7 +53,7 @@
   <li><a href="https://www.amazon.com/dp/B0CG69411M" target="_blank">Inline fuse holder</a> (waterproof, 16AWG, for ATC blade fuses)</li>
   <li><a href="https://www.amazon.com/dp/B0CS3VXFT3" target="_blank">5A blade fuse</a> (standard size). Use this in place of the 10A fuse that comes with the holder.</li>
   <li>12V solar panel. The charger is set for panels that work best at 12V or more, and its charging chip accepts up to 28V.</li>
-  <li>Plug for your board: a male DC connector (2.1mm x 5.5mm) for the WW-124K, or an XT30 for the feeder board</li>
+  <li>XT30 connector</li>
 </ul>
 <h2 id="5v-connections">Connections</h2>
 <ol>

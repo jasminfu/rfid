@@ -37,6 +37,24 @@
 
 #define SERVO_INTERVAL_MS 10000
 
+// Which servo this feeder has:
+//   false = positional (MG90S): turns to an angle and holds it
+//   true  = continuous rotation (FS90R): spins. A magnet and a hall sensor mark the open position
+const bool CONTINUOUS_SERVO = false;
+
+// Positional servo
+#define SERVO_OPEN_DEG 180
+#define SERVO_CLOSED_DEG 0
+
+// Continuous servo. Pulse widths in microseconds: 1500 is stop, further from 1500 is faster,
+// and the side of 1500 sets the direction. If the door runs the wrong way, swap OPEN and CLOSE.
+#define CONT_OPEN_US 1700
+#define CONT_CLOSE_US 1300
+#define CONT_STOP_US 1500
+#define CONT_OPEN_TIMEOUT_MS 3000  // give up if the magnet is not seen within this time
+#define CONT_CLOSE_MS 800          // there is no magnet at "closed": run back this long. Set this by testing your door
+#define HALL_AT_MAGNET LOW         // the A3144 pulls its output low at the magnet
+
 // Wi-Fi maintenance window
 #define AP_PASSWORD "12345678"
 #define AP_WINDOW_MS 90000UL
@@ -50,6 +68,7 @@
 #define I2C_SDA -1
 #define I2C_SCL -1
 #define SERVO_PIN GPIO_NUM_1  // D0. GPIO 2 (D1) is wired to the servo current sensor: do not use it as an output
+#define HALL_PIN GPIO_NUM_4   // D3, hall sensor on SENSOR (continuous servo only)
 #define BTN_PIN GPIO_NUM_0
 
 // ======================= MESSAGES =====================
@@ -596,6 +615,56 @@ BirdState replay(int bi) {
   return s;
 }
 
+// ---- Moving the door. CONTINUOUS_SERVO (at the top) picks how.
+// Continuous: open = run until the hall sensor sees the magnet. Closed has no magnet, so
+// close = run back for CONT_CLOSE_MS. The servo gets no signal while it rests, so it cannot creep.
+bool doorAtMagnet() {
+  return digitalRead(HALL_PIN) == HALL_AT_MAGNET;
+}
+
+void doorRun(int pulseUs) {
+  feederServo.attach(SERVO_PIN);
+  feederServo.writeMicroseconds(pulseUs);
+}
+
+void doorStop() {
+  feederServo.writeMicroseconds(CONT_STOP_US);
+  delay(20);  // one servo frame, so the stop is received
+  feederServo.detach();
+}
+
+void doorMoveOpen() {
+  if (!CONTINUOUS_SERVO) {
+    feederServo.write(SERVO_OPEN_DEG);
+    return;
+  }
+  static bool missed = false;  // so a stuck door is logged once, not at every visit
+  uint32_t t0 = millis();
+  if (!doorAtMagnet()) {
+    doorRun(CONT_OPEN_US);
+    while (!doorAtMagnet() && millis() - t0 < CONT_OPEN_TIMEOUT_MS) delay(1);
+    doorStop();
+  }
+  bool ok = doorAtMagnet();
+  if (!ok && !missed) houseWrite("Door did not reach the open magnet (jammed, or sensor/magnet problem)");
+  if (ok && missed) houseWrite("Door reaches the open magnet again");
+  missed = !ok;
+}
+
+void doorMoveClosed() {
+  if (CONTINUOUS_SERVO) {
+    doorRun(CONT_CLOSE_US);
+    delay(CONT_CLOSE_MS);
+    doorStop();
+    return;
+  }
+  int step = SERVO_CLOSED_DEG < SERVO_OPEN_DEG ? -1 : 1;
+  for (int pos = SERVO_OPEN_DEG; pos != SERVO_CLOSED_DEG + step; pos += step) {  // slowly, so the door does not slam
+    feederServo.write(pos);
+    delay(10);
+  }
+}
+
 void openFeeder() {
   if (isPerch) return;  // perches have no servo
   if (apActive) {
@@ -604,7 +673,7 @@ void openFeeder() {
   }
   if (!feederOpen) {
     Serial.println("   >>> OPEN <<<");
-    feederServo.write(180);
+    doorMoveOpen();
     feederOpen = true;
     feederTimer = millis();
   }
@@ -618,13 +687,20 @@ void closeFeeder() {
   }
   if (feederOpen) {
     Serial.println("   >>> CLOSE <<<");
-    for (int pos = 180; pos >= 0; pos -= 1) {
-      feederServo.write(pos);
-      delay(10);
-    }
+    doorMoveClosed();
     feederOpen = false;
     feederTimer = millis();
   }
+}
+
+void doorBegin() {
+  if (!CONTINUOUS_SERVO) {
+    feederServo.attach(SERVO_PIN);
+    return;
+  }
+  pinMode(HALL_PIN, INPUT_PULLUP);
+  feederOpen = false;
+  openFeeder();  // find the magnet, so the door's position is known; loop() then closes it if the mode rests closed
 }
 
 void printEvent(const VisitMsg& m, const char* src) {
@@ -1641,7 +1717,7 @@ void setup() {
   endSleep = preferences.getFloat("endSleep", DEFAULT_SLEEP_END);
   preferences.end();
   if (!isPerch) {
-    feederServo.attach(SERVO_PIN);
+    doorBegin();
     if (feedMode == 'A') openFeeder();
     houseWrite("FEEDER Mode " + String(feedMode));
     if (feedMode == 'A' || feedMode == 'O' || feedMode == 'C') CHECK_INTERVAL_MS = 300000;

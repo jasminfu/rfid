@@ -21,6 +21,7 @@ Projects with the `archived` tag not longer being updated.
 ## Description of Contents
 
 - `index.html`: home page with the project cards and tag filters
+- `pages/`: sends old links to the new pages
 - `assets/`: styles and script shared by every page
 - `projects/<name>/`: one folder per project
   - `index.html`: the project's page

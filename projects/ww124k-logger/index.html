@@ -13,6 +13,7 @@
       <a href="../../">&larr; All projects</a>
       <p class="project-title">WW-124K RFID Logger + RP2040 Adalogger Carrier Board</p>
       <div class="tags"><a class="tag" href="../../?tag=electronics">electronics</a></div>
+      <p class="note"><b>We do not recommend this build for most people.</b> It reads 134.2kHz PIT tags, and breakout boards for 134.2kHz RFID modules are harder to find. 125kHz readers are easier to find, so consider the <a href="../esp32s3-wl125-logger/">ESP32S3 + WL125 RFID Logger</a> instead. If you are still interested in this build, please <a href="../../#contact">contact me</a>.</p>
       <p class="downloads"><b>Downloads</b></p>
       <ul>
         <li><a href="hardware/ww124k_gerbers.zip" download>WW-124K carrier board (Gerber files)</a></li>
@@ -30,16 +31,16 @@
 <table><thead>
   <tr><th>Part</th><th>Function</th></tr>
 </thead><tbody>
-  <tr><td>Adafruit Feather RP2040 Adalogger</td><td>Main controller</td></tr>
+  <tr><td><a href="https://www.adafruit.com/product/5980" target="_blank">Adafruit Feather RP2040 Adalogger</a> (Adafruit 5980)</td><td>Main controller</td></tr>
   <tr><td>WW-124K RFID module</td><td>Reads 134.2kHz tags</td></tr>
-  <tr><td>MPM3610 5V buck converter breakout</td><td>Provides 5V to the RP2040 and the RFID module</td></tr>
-  <tr><td>DC barrel jack</td><td>Power input (4.5 to 21V)</td></tr>
-  <tr><td>1000uF 10V capacitor</td><td>Connected across the 5V supply</td></tr>
-  <tr><td>100K resistor (0805)</td><td>Connects the RFID module's ON/OFF pin to ground</td></tr>
+  <tr><td><a href="https://www.adafruit.com/product/4739" target="_blank">MPM3610 5V buck converter breakout</a> (Adafruit 4739)</td><td>Provides 5V to the RP2040 and the RFID module</td></tr>
+  <tr><td>DC barrel jack, <a href="https://www.digikey.com/en/products/result?keywords=PJ-102AH" target="_blank">PJ-102AH</a> (Digi-Key)</td><td>Power input (4.5 to 21V)</td></tr>
+  <tr><td>1000uF 10V capacitor (10 x 10mm), <a href="https://www.digikey.com/en/products/result?keywords=EEE-FK1A102AP" target="_blank">EEE-FK1A102AP</a> (Digi-Key)</td><td>Connected across the 5V supply</td></tr>
+  <tr><td>100K resistor (0805), <a href="https://www.digikey.com/en/products/result?keywords=RC0805FR-07100KL" target="_blank">RC0805FR-07100KL</a> (Digi-Key)</td><td>Connects the RFID module's ON/OFF pin to ground</td></tr>
   <tr><td>2-pin JST-XH connector or screw terminal (2.54mm pitch)</td><td>Connects the antenna</td></tr>
   <tr><td>12-pin and 16-pin male headers</td><td>Plug the board into the tripler</td></tr>
 </tbody></table>
-<p><b>Unplug the board from USB before using a battery or solar power.</b></p>
+<p><b>Unplug the board from USB before connecting the battery.</b></p>
 <h2 id="pin-connections">Pin connections</h2>
 <table><thead>
   <tr><th>WW-124K pin</th><th>RP2040 Adalogger pin</th></tr>
@@ -74,9 +75,8 @@
 </ol>
 <h2 id="connect-the-antenna">Connect the antenna</h2>
 <p>Follow the <a href="../antenna-cable/">Antenna Cable</a> instructions.</p>
-<h2 id="connect-the-battery">Connect the battery or solar power</h2>
-<p><b>Solar</b>: follow the <a href="../solar-power/#5v-boards">5V board instructions</a> on the Solar Power page.</p>
-<p><b>12V battery</b>: follow the <a href="../wl134-logger/#the-battery">WL134 battery instructions</a>, with one change: the carrier board has a female DC jack, so put the <b>male</b> DC connector (2.1mm x 5.5mm, positive center) on your battery cable.</p>
+<h2 id="connect-the-battery">Connect the battery</h2>
+<p>This board is powered by a 12V battery. Follow the <a href="../wl134-logger/#the-battery">WL134 battery instructions</a>, with one change: the carrier board has a female DC jack, so put the <b>male</b> DC connector (2.1mm x 5.5mm, positive center) on your battery cable.</p>
   </main>
   <nav id="sidebar" aria-label="On this page"></nav>
   <script src="../../assets/script.js"></script>

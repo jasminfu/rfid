@@ -73,12 +73,18 @@
 <ul>
   <li>WL-125 RFID module (125kHz) and its antenna. Search for "125Khz RFID Long Distance Reader Module UART" on <a href="https://www.electrodragon.com">ElectroDragon</a>.</li>
   <li><a href="http://www.hiletgo.com/ProductDetail/2160053.html" target="_blank">DS3231 real-time clock module</a> (HiLetgo), with its battery</li>
-  <li>5V servo motor</li>
+  <li>One servo motor:
+    <ul>
+      <li><b>MG90S</b>: a positional servo, which turns to a set angle and stops. This is the one to use with the code on this page.</li>
+      <li><b><a href="https://www.pololu.com/product/2820" target="_blank">FS90R</a></b> (Pololu 2820): a continuous rotation servo, which keeps turning until it is told to stop. It needs different code.</li>
+    </ul>
+  </li>
   <li>Parts for the <a href="../antenna-cable/">antenna cable</a></li>
   <li>Parts for <a href="../solar-power/#5v-boards">solar power</a></li>
 </ul>
 <h2 id="connect-the-servo">Connect the servo</h2>
 <p>Plug the servo into SERVO: ground to -, power to + and signal to SIG.</p>
+<p class="note"><b>Do not use the FS90R with the code on this page.</b> The code opens the feeder by turning to 180 degrees and closes it by turning to 0. The FS90R cannot hold an angle, so it would keep spinning.</p>
 <h2 id="connect-the-antenna">Connect the antenna</h2>
 <p>Follow the <a href="../antenna-cable/">Antenna Cable</a> instructions.</p>
 <h2 id="power">Power</h2>

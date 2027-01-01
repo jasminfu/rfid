@@ -42,14 +42,14 @@
 #define AP_WINDOW_MS 90000UL
 #define MAX_UPLOAD_BYTES 16384  // birds.csv / feeders.csv size limit
 
-// Peripherals
-#define RX_PIN 44
-#define TX_PIN 43
-#define RST_PIN GPIO_NUM_2
-#define RFID_PIN GPIO_NUM_1  // Connected to mosfet. Will set when sleeping.
+// Peripherals: pins for the wl_carrier_2 board (XIAO ESP32-S3)
+#define RX_PIN 44            // D7, from WL125 TX
+#define TX_PIN 43            // D6, not wired to the WL125
+#define RST_PIN GPIO_NUM_7   // D8, WL125 reset
+#define RFID_PIN GPIO_NUM_8  // D9, connected to mosfet (low = WL125 on). Will set when sleeping.
 #define I2C_SDA -1
 #define I2C_SCL -1
-#define SERVO_PIN GPIO_NUM_4
+#define SERVO_PIN GPIO_NUM_1  // D0. GPIO 2 (D1) is wired to the servo current sensor: do not use it as an output
 #define BTN_PIN GPIO_NUM_0
 
 // ======================= MESSAGES =====================
@@ -1556,11 +1556,11 @@ void setup() {
   };
   gpio_config(&io_conf);
   gpio_set_level(RFID_PIN, 0);
-  Serial.print("GPIO2 level after gpio_set_level: ");
+  Serial.print("RFID power pin level after gpio_set_level: ");
   Serial.println(digitalRead(RFID_PIN));
   pinMode(RFID_PIN, OUTPUT);
   digitalWrite(RFID_PIN, LOW);
-  Serial.print("GPIO2 level after pinMode: ");
+  Serial.print("RFID power pin level after pinMode: ");
   Serial.println(digitalRead(RFID_PIN));
   delay(500);
 

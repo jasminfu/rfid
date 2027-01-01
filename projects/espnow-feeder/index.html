@@ -53,6 +53,17 @@
   <li>Replace the IDs in <code>checkTags</code> with your own check tags.</li>
   <li>Change <code>AP_PASSWORD</code> to your own Wi-Fi password.</li>
 </ul>
+<h2 id="pin-connections">Pin connections</h2>
+<p>These are the pins used in the code. They match our 5V ESP32-S3 feeder board (<code>wl_carrier_2</code>).</p>
+<table><thead>
+  <tr><th>Connection</th><th>ESP32-S3 pin</th></tr>
+</thead><tbody>
+  <tr><td>Servo signal</td><td>GPIO 1 (D0)</td></tr>
+  <tr><td>Serial receive (from the WL-125)</td><td>GPIO 44 (D7)</td></tr>
+  <tr><td>WL-125 reset</td><td>GPIO 7 (D8)</td></tr>
+  <tr><td>WL-125 on/off control (low = on)</td><td>GPIO 8 (D9)</td></tr>
+  <tr><td>DS3231 real-time clock</td><td>SDA: GPIO 5 (D4), SCL: GPIO 6 (D5)</td></tr>
+</tbody></table>
 <h2 id="setup-files">Setup files</h2>
 <p>Every device needs the same two files. Upload them on the feeder's Wi-Fi page.</p>
 <ul>
